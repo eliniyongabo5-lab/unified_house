@@ -1,0 +1,65 @@
+{
+  "config": "H_monotone_independent",
+  "seed": 2,
+  "tasks": {
+    "slope": {
+      "n_test": 89,
+      "metrics": {
+        "accuracy": 0.5730337078651685,
+        "balanced_accuracy": 0.5737874097007224,
+        "f1": 0.6041666666666666,
+        "roc_auc": 0.7136222910216719
+      },
+      "mean_gate_weight_valid": 0.203921377658844,
+      "diagnostics": {
+        "cohesion_kPa": {
+          "n": 71,
+          "violations": 0,
+          "rate": 0.0
+        },
+        "friction_angle_deg": {
+          "n": 71,
+          "violations": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "rock": {
+      "n_test": 608,
+      "metrics": {
+        "mae": 41.77713133703444,
+        "rmse": 62.24660089622813,
+        "r2": 0.2557761746693016
+      },
+      "mean_gate_weight_valid": 0.34812772274017334,
+      "diagnostics": {
+        "Is50_MPa": {
+          "n": 267,
+          "violations": 11,
+          "rate": 0.04119850187265917
+        }
+      }
+    },
+    "settlement": {
+      "n_test": 75,
+      "metrics": {
+        "mae": 0.5834541154225668,
+        "rmse": 0.7868456014269584,
+        "r2": 0.9941887866302217
+      },
+      "mean_gate_weight_valid": 0.8446533679962158,
+      "diagnostics": {
+        "Applied Load q (kPa)": {
+          "n": 75,
+          "violations": 0,
+          "rate": 0.0
+        },
+        "Elastic Modulus E (MPa)": {
+          "n": 75,
+          "violations": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

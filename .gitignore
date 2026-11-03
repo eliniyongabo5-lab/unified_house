@@ -179,3 +179,8 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Local and generated manuscript fragments
+.DS_Store
+.mpl-cache/
+paper/
+revision_2026-11-01/

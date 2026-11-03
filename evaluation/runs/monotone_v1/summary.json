@@ -1,0 +1,676 @@
+{
+  "metrics": {
+    "E_control": {
+      "slope": {
+        "accuracy": {
+          "mean": 0.7258426966292135,
+          "sd": 0.06483837324158878
+        },
+        "balanced_accuracy": {
+          "mean": 0.6950464396284829,
+          "sd": 0.0825438178778642
+        },
+        "f1": {
+          "mean": 0.793076721210082,
+          "sd": 0.03225602522132991
+        },
+        "roc_auc": {
+          "mean": 0.8016511867905056,
+          "sd": 0.10127961928820121
+        },
+        "diagnostics": {
+          "cohesion_kPa": {
+            "violations": 119,
+            "n": 355,
+            "rate": 0.3352112676056338
+          },
+          "friction_angle_deg": {
+            "violations": 142,
+            "n": 355,
+            "rate": 0.4
+          }
+        }
+      },
+      "rock": {
+        "mae": {
+          "mean": 38.607903967963146,
+          "sd": 2.876042253723404
+        },
+        "rmse": {
+          "mean": 56.65767684081529,
+          "sd": 3.4842263546254872
+        },
+        "r2": {
+          "mean": 0.3815540473952755,
+          "sd": 0.07540297030281534
+        },
+        "diagnostics": {
+          "Is50_MPa": {
+            "violations": 23,
+            "n": 1335,
+            "rate": 0.017228464419475654
+          }
+        }
+      },
+      "settlement": {
+        "mae": {
+          "mean": 0.7459621594174702,
+          "sd": 0.1981663324137603
+        },
+        "rmse": {
+          "mean": 1.015396212560466,
+          "sd": 0.23805498439612569
+        },
+        "r2": {
+          "mean": 0.9898970642281997,
+          "sd": 0.004655785663321894
+        },
+        "diagnostics": {
+          "Applied Load q (kPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          },
+          "Elastic Modulus E (MPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "F_control": {
+      "slope": {
+        "accuracy": {
+          "mean": 0.7325842696629213,
+          "sd": 0.049233488315071114
+        },
+        "balanced_accuracy": {
+          "mean": 0.7029411764705882,
+          "sd": 0.06115247747191156
+        },
+        "f1": {
+          "mean": 0.7962541974052144,
+          "sd": 0.028016189709291713
+        },
+        "roc_auc": {
+          "mean": 0.809907120743034,
+          "sd": 0.10145232075693038
+        },
+        "diagnostics": {
+          "cohesion_kPa": {
+            "violations": 150,
+            "n": 355,
+            "rate": 0.4225352112676056
+          },
+          "friction_angle_deg": {
+            "violations": 117,
+            "n": 355,
+            "rate": 0.3295774647887324
+          }
+        }
+      },
+      "rock": {
+        "mae": {
+          "mean": 36.92454690394062,
+          "sd": 4.149281058051626
+        },
+        "rmse": {
+          "mean": 55.5236105006466,
+          "sd": 6.3656062385587795
+        },
+        "r2": {
+          "mean": 0.40162905073023286,
+          "sd": 0.13888808550932458
+        },
+        "diagnostics": {
+          "Is50_MPa": {
+            "violations": 42,
+            "n": 1335,
+            "rate": 0.03146067415730337
+          }
+        }
+      },
+      "settlement": {
+        "mae": {
+          "mean": 0.8223456306648254,
+          "sd": 0.366709068323521
+        },
+        "rmse": {
+          "mean": 1.075933646312876,
+          "sd": 0.44629260772317075
+        },
+        "r2": {
+          "mean": 0.9876386679750851,
+          "sd": 0.011162767927872188
+        },
+        "diagnostics": {
+          "Applied Load q (kPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          },
+          "Elastic Modulus E (MPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "G_monotone_shared": {
+      "slope": {
+        "accuracy": {
+          "mean": 0.7011235955056179,
+          "sd": 0.06628261215169719
+        },
+        "balanced_accuracy": {
+          "mean": 0.6768317853457172,
+          "sd": 0.06414961870626626
+        },
+        "f1": {
+          "mean": 0.7625484170436223,
+          "sd": 0.060522696595493045
+        },
+        "roc_auc": {
+          "mean": 0.8106295149638802,
+          "sd": 0.059460548726563645
+        },
+        "diagnostics": {
+          "cohesion_kPa": {
+            "violations": 0,
+            "n": 355,
+            "rate": 0.0
+          },
+          "friction_angle_deg": {
+            "violations": 0,
+            "n": 355,
+            "rate": 0.0
+          }
+        }
+      },
+      "rock": {
+        "mae": {
+          "mean": 39.359887341570634,
+          "sd": 3.961890115980386
+        },
+        "rmse": {
+          "mean": 57.856997240077774,
+          "sd": 6.070336182818269
+        },
+        "r2": {
+          "mean": 0.3513776001161848,
+          "sd": 0.1318479565883029
+        },
+        "diagnostics": {
+          "Is50_MPa": {
+            "violations": 3,
+            "n": 1335,
+            "rate": 0.0022471910112359553
+          }
+        }
+      },
+      "settlement": {
+        "mae": {
+          "mean": 0.7521736271540324,
+          "sd": 0.17832409170144908
+        },
+        "rmse": {
+          "mean": 1.0034401274219715,
+          "sd": 0.1998871991491827
+        },
+        "r2": {
+          "mean": 0.9902491352479108,
+          "sd": 0.00370793501684512
+        },
+        "diagnostics": {
+          "Applied Load q (kPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          },
+          "Elastic Modulus E (MPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "H_monotone_independent": {
+      "slope": {
+        "accuracy": {
+          "mean": 0.6539325842696629,
+          "sd": 0.07760133325767195
+        },
+        "balanced_accuracy": {
+          "mean": 0.6396800825593395,
+          "sd": 0.06979394956414135
+        },
+        "f1": {
+          "mean": 0.704891874471551,
+          "sd": 0.08308034685160723
+        },
+        "roc_auc": {
+          "mean": 0.7695562435500516,
+          "sd": 0.07793809768565116
+        },
+        "diagnostics": {
+          "cohesion_kPa": {
+            "violations": 0,
+            "n": 355,
+            "rate": 0.0
+          },
+          "friction_angle_deg": {
+            "violations": 0,
+            "n": 355,
+            "rate": 0.0
+          }
+        }
+      },
+      "rock": {
+        "mae": {
+          "mean": 39.47518802816248,
+          "sd": 3.6416128333871955
+        },
+        "rmse": {
+          "mean": 58.76682875232219,
+          "sd": 4.3272178657343705
+        },
+        "r2": {
+          "mean": 0.33378180079225717,
+          "sd": 0.09643877317960223
+        },
+        "diagnostics": {
+          "Is50_MPa": {
+            "violations": 48,
+            "n": 1335,
+            "rate": 0.035955056179775284
+          }
+        }
+      },
+      "settlement": {
+        "mae": {
+          "mean": 0.6632455707422893,
+          "sd": 0.1105419936540999
+        },
+        "rmse": {
+          "mean": 0.8737698820766114,
+          "sd": 0.12758093505143422
+        },
+        "r2": {
+          "mean": 0.992711693584216,
+          "sd": 0.0021644767685417583
+        },
+        "diagnostics": {
+          "Applied Load q (kPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          },
+          "Elastic Modulus E (MPa)": {
+            "violations": 0,
+            "n": 375,
+            "rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "paired_differences": {
+    "G_monotone_shared-E_control": {
+      "slope": {
+        "metric": "balanced_accuracy",
+        "mean": -0.01821465428276574,
+        "sd": 0.11182128792136505
+      },
+      "rock": {
+        "metric": "rmse",
+        "mean": 1.1993203992624728,
+        "sd": 4.839815056288925
+      },
+      "settlement": {
+        "metric": "rmse",
+        "mean": -0.01195608513849491,
+        "sd": 0.4184892298489686
+      }
+    },
+    "H_monotone_independent-F_control": {
+      "slope": {
+        "metric": "balanced_accuracy",
+        "mean": -0.0632610939112487,
+        "sd": 0.1163054867255814
+      },
+      "rock": {
+        "metric": "rmse",
+        "mean": 3.243218251675586,
+        "sd": 7.857890010671604
+      },
+      "settlement": {
+        "metric": "rmse",
+        "mean": -0.20216376423626445,
+        "sd": 0.5255815813162299
+      }
+    },
+    "G_monotone_shared-H_monotone_independent": {
+      "slope": {
+        "metric": "balanced_accuracy",
+        "mean": 0.037151702786377694,
+        "sd": 0.03793841884857467
+      },
+      "rock": {
+        "metric": "rmse",
+        "mean": -0.9098315122444177,
+        "sd": 9.709249569520294
+      },
+      "settlement": {
+        "metric": "rmse",
+        "mean": 0.12967024534535976,
+        "sd": 0.12674168797367963
+      }
+    }
+  },
+  "grids": {
+    "G_monotone_shared/seed_1": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 1.7645437822011445e-07,
+        "minimum_friction": 9.33067383357411e-08,
+        "negative_derivatives": 0
+      }
+    },
+    "G_monotone_shared/seed_2": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    },
+    "G_monotone_shared/seed_3": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    },
+    "G_monotone_shared/seed_4": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 8.578347478760406e-05,
+        "minimum_friction": 6.238029891392216e-05,
+        "negative_derivatives": 0
+      }
+    },
+    "G_monotone_shared/seed_5": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 1.2380494354147231e-06,
+        "minimum_friction": 8.492214078614779e-07,
+        "negative_derivatives": 0
+      }
+    },
+    "H_monotone_independent/seed_1": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    },
+    "H_monotone_independent/seed_2": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    },
+    "H_monotone_independent/seed_3": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    },
+    "H_monotone_independent/seed_4": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 2.3217935449793003e-05,
+        "minimum_friction": 1.341360984952189e-05,
+        "negative_derivatives": 0
+      }
+    },
+    "H_monotone_independent/seed_5": {
+      "prior_disabled": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "observed_prior_mask": {
+        "contexts": 89,
+        "grid_points_per_context": 441,
+        "cohesion_comparisons": 37380,
+        "cohesion_violations": 0,
+        "friction_comparisons": 37380,
+        "friction_violations": 0,
+        "minimum_cohesion_delta": 0.0,
+        "minimum_friction_delta": 0.0,
+        "maximum_gate_variation": 0.0
+      },
+      "neural_partial_derivatives": {
+        "n": 89,
+        "minimum_cohesion": 0.0,
+        "minimum_friction": 0.0,
+        "negative_derivatives": 0
+      }
+    }
+  },
+  "historical_integrity": "all original result hashes unchanged"
+}

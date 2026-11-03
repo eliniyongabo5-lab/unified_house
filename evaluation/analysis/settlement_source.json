@@ -1,0 +1,12 @@
+{
+  "checked_on": "2026-11-03",
+  "repository": "https://github.com/Dappa-77/Settlement-Prediction-with-NN",
+  "commit": "42610a751230ddf8599b9a5bdb432c6600bf79f1",
+  "dataset_url": "https://github.com/Dappa-77/Settlement-Prediction-with-NN/blob/42610a751230ddf8599b9a5bdb432c6600bf79f1/geotechnical_settlement_dataset.csv",
+  "local_file": "codebase/dataset/geotechnical_settlement_dataset/geotechnical_settlement_dataset.csv",
+  "sha256": "8aebf0dcc0d4bed2d00ef890f65db2c93a754767c842c31aede3ccd2cec214af",
+  "matches_public_csv_byte_for_byte": true,
+  "rows": 500,
+  "columns": 12,
+  "collection_method": "Not documented in repository README or notebook."
+}

@@ -1,0 +1,1291 @@
+{
+  "E_vs_F": {
+    "rock": {
+      "E": {
+        "mean": 56.65767684081529,
+        "n": 5,
+        "sample_sd": 3.4842263546254872
+      },
+      "F": {
+        "mean": 55.5236105006466,
+        "n": 5,
+        "sample_sd": 6.3656062385587795
+      },
+      "metric": "rmse",
+      "paired_E_minus_F": {
+        "mean": 1.1340663401686952,
+        "n": 5,
+        "sample_sd": 4.16543104507037
+      }
+    },
+    "settlement": {
+      "E": {
+        "mean": 1.015396212560466,
+        "n": 5,
+        "sample_sd": 0.23805498439612569
+      },
+      "F": {
+        "mean": 1.075933646312876,
+        "n": 5,
+        "sample_sd": 0.44629260772317075
+      },
+      "metric": "rmse",
+      "paired_E_minus_F": {
+        "mean": -0.06053743375240976,
+        "n": 5,
+        "sample_sd": 0.3749190733501418
+      }
+    },
+    "slope": {
+      "E": {
+        "mean": 0.6950464396284829,
+        "n": 5,
+        "sample_sd": 0.0825438178778642
+      },
+      "F": {
+        "mean": 0.7029411764705882,
+        "n": 5,
+        "sample_sd": 0.06115247747191156
+      },
+      "metric": "balanced_accuracy",
+      "paired_E_minus_F": {
+        "mean": -0.007894736842105265,
+        "n": 5,
+        "sample_sd": 0.06297068470353571
+      }
+    }
+  },
+  "calibrated_prior_table_context": {
+    "heldout_metrics_recomputed": {
+      "mae": 0.5969926243784655,
+      "r2": 0.9943209870099072,
+      "rmse": 0.7778440636266023
+    },
+    "heldout_n": 75,
+    "row_ids_and_truth_match_E_settlement": true,
+    "train_only_fit": {
+      "coefficient": 0.8016782148178678,
+      "fit_partition": "train",
+      "intercept": 0.23388887490226898,
+      "invalid_prior_fallback": 9.154428571428571,
+      "n_valid_train": 350
+    }
+  },
+  "checkpoint_protocol": "Aggregate-validation checkpoint: one saved aggregate snapshot per model and seed. E and F share the protocol except shared versus independent trunk. Fixed-weight sensitivity is the ungated D model at fixed prior weights 0.10, 0.25, 0.50, and 0.75.",
+  "fixed_prior_weight_sensitivity": {
+    "0.10": {
+      "metrics": {
+        "rock": {
+          "mean": 54.035935934374,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 4.8335482134705074
+        },
+        "settlement": {
+          "mean": 1.4127435103748485,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 0.11319287869634173
+        },
+        "slope": {
+          "mean": 0.625954592363261,
+          "metric": "balanced_accuracy",
+          "n": 5,
+          "sample_sd": 0.037701876714626575
+        }
+      },
+      "model": "D_shared_weight_0.1"
+    },
+    "0.25": {
+      "metrics": {
+        "rock": {
+          "mean": 55.95588422999488,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 2.624443516361781
+        },
+        "settlement": {
+          "mean": 1.5337722892467933,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 0.5321631123038332
+        },
+        "slope": {
+          "mean": 0.6496904024767802,
+          "metric": "balanced_accuracy",
+          "n": 5,
+          "sample_sd": 0.05494792773354213
+        }
+      },
+      "model": "D_shared_prior"
+    },
+    "0.50": {
+      "metrics": {
+        "rock": {
+          "mean": 57.861254524830734,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 5.262091597391679
+        },
+        "settlement": {
+          "mean": 1.3203522897936575,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 0.8082130827485056
+        },
+        "slope": {
+          "mean": 0.6898864809081527,
+          "metric": "balanced_accuracy",
+          "n": 5,
+          "sample_sd": 0.0834002022542815
+        }
+      },
+      "model": "D_shared_weight_0.5"
+    },
+    "0.75": {
+      "metrics": {
+        "rock": {
+          "mean": 62.90596248068954,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 5.865319269652222
+        },
+        "settlement": {
+          "mean": 0.771394443884033,
+          "metric": "rmse",
+          "n": 5,
+          "sample_sd": 0.1050152142238088
+        },
+        "slope": {
+          "mean": 0.6964912280701754,
+          "metric": "balanced_accuracy",
+          "n": 5,
+          "sample_sd": 0.06839880009595868
+        }
+      },
+      "model": "D_shared_weight_0.75"
+    }
+  },
+  "limitations": [
+    "Test results are exploratory because the data were previously inspected.",
+    "Only split seed 42 is summarized here; no significance tests are performed.",
+    "The prior calibration is train-only, but this held-out assessment does not establish external validity or target provenance."
+  ],
+  "metric_source": "Metrics independently recomputed from saved NPZ test truth/prediction arrays using evaluation/report_benchmarks.py::recompute; all agree with evaluations.json within 1e-6.",
+  "run": "evaluation/runs/benchmark_v3",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "selection": "aggregate",
+  "sha256": {
+    "evaluation/runs/BENCHMARK_PROTOCOL.md": "3ab6db5a7cd3d42349c964b0f118efae969384f8bf91d261305d5b51364a2009",
+    "evaluations.json": "f601cc47c78def462f628bf9815601a25c3d33f616ba0ff4d4c0db74901c79bc",
+    "protocol.json": "1b858b5c08583fb8d43b7659010190e56875786888e96b5ade0f338e27908570",
+    "source_snapshot/benchmark_neural.py": "e930dfea504ce9b726f386c39607e55ed437ef1ad488621053848f9fb8b5f564",
+    "source_snapshot/run_benchmarks.py": "e71d9d031e04b9c40c2eea28f85dafb760d54efa9511507a4d2abb2623a914f3",
+    "split_42/settlement_prior_calibration.json": "ce25f2c0999d6100fdcde1a5c9c53873a8ae508af3c917cc35f0624219ab330b"
+  },
+  "sources": {
+    "evaluation/runs/benchmark_v3/split_42/predictions/Calibrated_settlement_prior/settlement_train_only.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5969926243784655,
+        "r2": 0.9943209870099072,
+        "rmse": 0.7778440636266023
+      },
+      "model": "Calibrated_settlement_prior",
+      "n": 75,
+      "prior_valid_n": 75,
+      "selection": "train_only",
+      "sha256": "9904c844ef9a08357ee65bf36fc0e5e32a212fead53fdac013429c4c4d51938d"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 37.08560061895533,
+        "r2": 0.4753439874899853,
+        "rmse": 52.263824078838574
+      },
+      "model": "D_shared_prior",
+      "seed": 1,
+      "sha256": "f96943375ec4eb51e0d7cf2a3678b5415650ec676303632d1939e8d1f105a08d",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.8293311957041424,
+        "r2": 0.9862263887334206,
+        "rmse": 1.211378946384908
+      },
+      "model": "D_shared_prior",
+      "seed": 1,
+      "sha256": "1f4fcfb7575b83f77ba669016e23eabb3f877bf0cb4c9771cf905fbb2e4b8590",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6067415730337079,
+        "balanced_accuracy": 0.5595975232198143,
+        "brier": 0.2660153588882807,
+        "f1": 0.72,
+        "failure_recall": 0.23684210526315788,
+        "roc_auc": 0.8926728586171311
+      },
+      "model": "D_shared_prior",
+      "seed": 1,
+      "sha256": "25c81c39e4a2d6e7820bbe1263e2407fd5ee383ca275003132c057709a7090cd",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 40.227710698951235,
+        "r2": 0.40083219873387,
+        "rmse": 55.851917726189654
+      },
+      "model": "D_shared_prior",
+      "seed": 2,
+      "sha256": "7256b9fccb3f7b88fc0e5040f1316ea49765bb7139da1b030bab6cf228f65069",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.9771746726989746,
+        "r2": 0.9827939128173087,
+        "rmse": 1.3539329890956286
+      },
+      "model": "D_shared_prior",
+      "seed": 2,
+      "sha256": "1d191c80006412db1e0b63334910ad61f64117032124b8e1b5dff9bad65caf4c",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6966292134831461,
+        "balanced_accuracy": 0.6581527347781218,
+        "brier": 0.21683873735014367,
+        "f1": 0.7768595041322314,
+        "failure_recall": 0.39473684210526316,
+        "roc_auc": 0.8839009287925697
+      },
+      "model": "D_shared_prior",
+      "seed": 2,
+      "sha256": "d9b9edc5e444f05d8ebf429cd181dc3454ce63fcfb3750f930aa3c8d91ca93f5",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 35.62530768339135,
+        "r2": 0.41029208839251474,
+        "rmse": 55.40925786976931
+      },
+      "model": "D_shared_prior",
+      "seed": 3,
+      "sha256": "aa43ad1ba93c78d8175382148bbba584bfc71a024f3501da693d9860cdbf8e90",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.5591463523228961,
+        "r2": 0.9428011217839429,
+        "rmse": 2.468595120999612
+      },
+      "model": "D_shared_prior",
+      "seed": 3,
+      "sha256": "83e32d9c6dfaa6261f2b6cf1dbf94cc03228001de10858d3182d81484c961516",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7191011235955056,
+        "balanced_accuracy": 0.7012383900928792,
+        "brier": 0.1669181590529814,
+        "f1": 0.7706422018348624,
+        "failure_recall": 0.5789473684210527,
+        "roc_auc": 0.8550051599587203
+      },
+      "model": "D_shared_prior",
+      "seed": 3,
+      "sha256": "2255f99201589929744a20c7dd298e60be80c2a1a2364bc318c231112fc7b1a1",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 38.53470614985639,
+        "r2": 0.38290242201043034,
+        "rmse": 56.68142722928343
+      },
+      "model": "D_shared_prior",
+      "seed": 4,
+      "sha256": "90ad8a88cd186f3a7438eaed90000ac993fcd2722f079f77a54c4deaee953528",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.8111656486034395,
+        "r2": 0.9865523772170554,
+        "rmse": 1.1969578841342456
+      },
+      "model": "D_shared_prior",
+      "seed": 4,
+      "sha256": "1331b46b686db5df718520f9ea808f9948c9bb39c27f7089e75137e296c4903c",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6853932584269663,
+        "balanced_accuracy": 0.6449948400412796,
+        "brier": 0.22271702410597902,
+        "f1": 0.7704918032786885,
+        "failure_recall": 0.3684210526315789,
+        "roc_auc": 0.8751289989680082
+      },
+      "model": "D_shared_prior",
+      "seed": 4,
+      "sha256": "6f019fa81577215f3c7825100311f019628626530213a9184d938276637fef38",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 41.315260208531434,
+        "r2": 0.3183347647424818,
+        "rmse": 59.57299424589344
+      },
+      "model": "D_shared_prior",
+      "seed": 5,
+      "sha256": "c784bf5e12498db7265d7b3c80c699c7a2f95ee5f714697d1df9b7e152a3c129",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.1140826256434124,
+        "r2": 0.9805909874753752,
+        "rmse": 1.4379965056195716
+      },
+      "model": "D_shared_prior",
+      "seed": 5,
+      "sha256": "ff7158d104f3adaf5bc42175b15304dcbcdcb97dda334fc1a890da0739c02fb9",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_prior/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7191011235955056,
+        "balanced_accuracy": 0.6844685242518059,
+        "brier": 0.18477176464607728,
+        "f1": 0.7899159663865546,
+        "failure_recall": 0.4473684210526316,
+        "roc_auc": 0.8818369453044376
+      },
+      "model": "D_shared_prior",
+      "seed": 5,
+      "sha256": "99c225184cfc7e58e4fdde606ce94f253fe0ca90ad274829d5dca8afd0673f3d",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 35.73177731237913,
+        "r2": 0.482219194219214,
+        "rmse": 51.92025655074599
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 1,
+      "sha256": "6a6229c60a7fd877f18de0cc7347bef826dbc08170e33d20c85e231939599036",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.9087269477526346,
+        "r2": 0.9825477094266354,
+        "rmse": 1.3635853547673795
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 1,
+      "sha256": "c70912c44570824ec6cc0014f4a8c7c2113f90e0c4a70960704eacf4c2197d73",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6404494382022472,
+        "balanced_accuracy": 0.6057791537667698,
+        "brier": 0.2874152037336784,
+        "f1": 0.7288135593220338,
+        "failure_recall": 0.3684210526315789,
+        "roc_auc": 0.7533539731682146
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 1,
+      "sha256": "966e5b3ca41d5e22b385a6f4e34fc6c23cd34511d2cb8a5b6abb6071300032d3",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 33.01487214025698,
+        "r2": 0.5783573220484438,
+        "rmse": 46.852863389423476
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 2,
+      "sha256": "88bdb23e12c5331774685a2e4f1aef2afdbb79333851f040ff26bbf62b25164b",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.02900875415802,
+        "r2": 0.9801185084203442,
+        "rmse": 1.455394040823971
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 2,
+      "sha256": "52498d37b2057d98b96874b170707ef4c840f8e27e1bb1eebdc82073e330564a",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7078651685393258,
+        "balanced_accuracy": 0.6646026831785345,
+        "brier": 0.22802562025846293,
+        "f1": 0.7903225806451613,
+        "failure_recall": 0.3684210526315789,
+        "roc_auc": 0.8844169246646026
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 2,
+      "sha256": "e49bb8dfc61ce66a11e380fa06394b21679c48e08e8ecfe862de92b5c2001fbe",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 40.17281822588334,
+        "r2": 0.34270842189432305,
+        "rmse": 58.49825214311399
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 3,
+      "sha256": "6fe6b4d8d410fa3b0094ce67b3f7abe22e403ab54a774d275b6b9fcfd712ee98",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.9404121414184573,
+        "r2": 0.9829475917063758,
+        "rmse": 1.3478729939759115
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 3,
+      "sha256": "191a4f6202dda179ed3216ce66eeb4da8ebffd4d8804697fb3b304bdbed99f1e",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6292134831460674,
+        "balanced_accuracy": 0.5859133126934984,
+        "brier": 0.25528580419641295,
+        "f1": 0.7317073170731707,
+        "failure_recall": 0.2894736842105263,
+        "roc_auc": 0.8188854489164087
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 3,
+      "sha256": "b9190c34fc27fe909c845243c655f35efa73d465eb6590c1900d8403b75970b5",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 40.23271053089907,
+        "r2": 0.3504436182395304,
+        "rmse": 58.153021314819284
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 4,
+      "sha256": "6d1eb19b1062f120afbbb01c75ee3d3b698d4d1f77d7febf022df1eac3203f45",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.0918298851013184,
+        "r2": 0.976261556685464,
+        "rmse": 1.5903116065518708
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 4,
+      "sha256": "98604e0f2028ea3540e015ef553ce516207652179bf7dd3d594ff331e178c59e",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.651685393258427,
+        "balanced_accuracy": 0.6055211558307534,
+        "brier": 0.26545470811449184,
+        "f1": 0.752,
+        "failure_recall": 0.2894736842105263,
+        "roc_auc": 0.8611971104231166
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 4,
+      "sha256": "b17c62a495555c97ed2f1dc31d4d8bf964d29aa5f42b60b3b9832c25735916b8",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 39.01546194478085,
+        "r2": 0.42413007848124284,
+        "rmse": 54.75528627376728
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 5,
+      "sha256": "1d07306cf7aa7e36d151667e5ea7f239c043dcaa7edbf16071c00179821f3b77",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.8771542566617331,
+        "r2": 0.9839770598203915,
+        "rmse": 1.3065535557551091
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 5,
+      "sha256": "a09ae8df7e75fa6086d63cfa51cb5cdbd543683dfdfbe424213755e2957d3460",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.1/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7078651685393258,
+        "balanced_accuracy": 0.6679566563467492,
+        "brier": 0.22629137856495615,
+        "f1": 0.7868852459016393,
+        "failure_recall": 0.39473684210526316,
+        "roc_auc": 0.7853457172342622
+      },
+      "model": "D_shared_weight_0.1",
+      "seed": 5,
+      "sha256": "b1209ec982f9646f6751baa5d0313982bf7657e31daa64ca1f38bd41c7b03570",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 34.715063879150364,
+        "r2": 0.48395677606529297,
+        "rmse": 51.83306568879627
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 1,
+      "sha256": "7dde9eec817526238c0eff659bbc84430d3323ad21a9be41ac287e6ecff471f4",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5901744360605877,
+        "r2": 0.9943911643121389,
+        "rmse": 0.7730230951619358
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 1,
+      "sha256": "bb05d00f1c11ff5123c84b18a28db9107ab68dd5ab37334d60b9c02d2e4e76be",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6292134831460674,
+        "balanced_accuracy": 0.5859133126934984,
+        "brier": 0.22217631243262695,
+        "f1": 0.7317073170731707,
+        "failure_recall": 0.2894736842105263,
+        "roc_auc": 0.824045407636739
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 1,
+      "sha256": "f5feaa4e3604d553fdc89d0d054a51c029ab19957f4d2c30a3fc68cb3d01bc53",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 37.83258312132009,
+        "r2": 0.4130733096291045,
+        "rmse": 55.278440958517336
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 2,
+      "sha256": "19c3b254dbd685201076c3f41f53f1121d0210f4c3cdae28ff2a8a6f9a71b782",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.58966278702418,
+        "r2": 0.9300434112675624,
+        "rmse": 2.7300488777138643
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 2,
+      "sha256": "70df74e0fdee986f17acf994415c38513da570091e5f5af8343caed52183f336",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7865168539325843,
+        "balanced_accuracy": 0.7734778121775026,
+        "brier": 0.14456655197330529,
+        "f1": 0.822429906542056,
+        "failure_recall": 0.6842105263157895,
+        "roc_auc": 0.9045407636738906
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 2,
+      "sha256": "18af80b457f4084ebf6cf58602e42010496626a0391731e80e09eccc7f67ed56",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 38.500326530643726,
+        "r2": 0.4106240458214552,
+        "rmse": 55.39366022925899
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 3,
+      "sha256": "cf50c9779183e40bb8ec23552cf721784774eca09e596146326646495644f01b",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.6332449434916181,
+        "r2": 0.9936406360320517,
+        "rmse": 0.823119615750442
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 3,
+      "sha256": "7b50d75698a2061a270f65e9c591b5386248b6c46ec1a615a81e858d215a295c",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.651685393258427,
+        "balanced_accuracy": 0.6155830753353974,
+        "brier": 0.21620589729167478,
+        "f1": 0.7394957983193278,
+        "failure_recall": 0.3684210526315789,
+        "roc_auc": 0.8173374613003096
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 3,
+      "sha256": "c097164d75c26545fc1782c7dec5ea353a644fb4009f971fc0b0c397f8ccbfb5",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 42.421060788427155,
+        "r2": 0.23720149881466557,
+        "rmse": 63.01860304002862
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 4,
+      "sha256": "b1b5cefbaf9282d88e0f3a15fe39a4adee8a120bec59fd39ffbe1b474c4a56bb",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.7571012457211811,
+        "r2": 0.9894547905923664,
+        "rmse": 1.0599459377637463
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 4,
+      "sha256": "26cf540e681d37453be64a7ccb4b661fc1f5b04926734ddd235351478fc07d87",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7640449438202247,
+        "balanced_accuracy": 0.740454076367389,
+        "brier": 0.1508868692927584,
+        "f1": 0.8141592920353983,
+        "failure_recall": 0.5789473684210527,
+        "roc_auc": 0.9195046439628483
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 4,
+      "sha256": "feeb415109e95ac2991cd10b8596639a20daaf6aa9f5b4aafca5f49e3885bb17",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 42.983235277847236,
+        "r2": 0.2185964142094171,
+        "rmse": 63.78250270755245
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 5,
+      "sha256": "958ad26591346ece77fa6e6c04d82b6fa43c18aece65529f705b455c58268791",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.882093743832906,
+        "r2": 0.9861296872074087,
+        "rmse": 1.2156239225782979
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 5,
+      "sha256": "d9285ad4e079169987616f4f4ebd32ba4e87fd68abc30f2fa552ba765d080f89",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.5/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7528089887640449,
+        "balanced_accuracy": 0.7340041279669762,
+        "brier": 0.1465393906533103,
+        "f1": 0.8,
+        "failure_recall": 0.6052631578947368,
+        "roc_auc": 0.9071207430340558
+      },
+      "model": "D_shared_weight_0.5",
+      "seed": 5,
+      "sha256": "7e6e2467e445f102956b8876bd185ae8af1f7e021405ce7c6acbb961ae39433c",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 37.10501185813241,
+        "r2": 0.4364024230850493,
+        "rmse": 54.168700229279864
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 1,
+      "sha256": "349fd7de736fb34879d3c36c8a62010931ac90618bf125fa28da0a43f853fae6",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5690787766456604,
+        "r2": 0.9950839927906648,
+        "rmse": 0.7237063214184589
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 1,
+      "sha256": "d0c5a8f249031010face0a5fa6a217e473dde00ada4b82c1ef4ef35f0fd738d4",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.651685393258427,
+        "balanced_accuracy": 0.6122291021671826,
+        "brier": 0.1925775223287878,
+        "f1": 0.743801652892562,
+        "failure_recall": 0.34210526315789475,
+        "roc_auc": 0.8255933952528379
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 1,
+      "sha256": "62f4c8142c0945409911618f7ee02ba574ae0b193941b75cc3ff4d744aa2bfb7",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 42.2049938487203,
+        "r2": 0.31536498335592555,
+        "rmse": 59.70262275365558
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 2,
+      "sha256": "6c7b4ea27d2e73eb003943a4f1808a10b3a4544801dd4472a5d24fd7f4054da3",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.7392340215682984,
+        "r2": 0.9913695574338768,
+        "rmse": 0.9588985103155899
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 2,
+      "sha256": "0dce913e8ad5e70c9f82c999cbb276c6ad17e014dc5f746922a84b11dacc2991",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7865168539325843,
+        "balanced_accuracy": 0.7667698658410733,
+        "brier": 0.1494727182699371,
+        "f1": 0.8288288288288288,
+        "failure_recall": 0.631578947368421,
+        "roc_auc": 0.9324045407636739
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 2,
+      "sha256": "b17c82a840bc3855e06db72308de3f41bd1dde9fafeebc2e1be669a414eb3715",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 43.834385822607686,
+        "r2": 0.10229377633605985,
+        "rmse": 68.36455233318408
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 3,
+      "sha256": "3def089592b0c818cec4d126c3733ddc969d00b2a30cfa8caba0e052ca5ca792",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5451934189478557,
+        "r2": 0.995023412669678,
+        "rmse": 0.7281517965000909
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 3,
+      "sha256": "97fe5b37dbd4a4a13c702017feb00bc1390ef8055feb75eeb5b1511c6a8836be",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6629213483146067,
+        "balanced_accuracy": 0.6455108359133126,
+        "brier": 0.17794299967104585,
+        "f1": 0.7222222222222222,
+        "failure_recall": 0.5263157894736842,
+        "roc_auc": 0.8230134158926729
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 3,
+      "sha256": "1033faf8fca529435cd25f361f6edcffa70b2ad08eeb8d6d7803db228bb12431",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 43.16045306337465,
+        "r2": 0.15148714595803703,
+        "rmse": 66.46500918955728
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 4,
+      "sha256": "f93e61ba17aa550adf9c529353114d5fe7fe51dffb67e13e0f78fa20d0cd5faa",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.566057150999705,
+        "r2": 0.9949747659601466,
+        "rmse": 0.7317020251133128
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 4,
+      "sha256": "7d212b7eb2659ce2b7644f39816e2525d306b70b5eb706eaf3d87df276655deb",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7303370786516854,
+        "balanced_accuracy": 0.6976264189886481,
+        "brier": 0.1529718016390883,
+        "f1": 0.7966101694915254,
+        "failure_recall": 0.47368421052631576,
+        "roc_auc": 0.913312693498452
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 4,
+      "sha256": "fafa1c78185dc05954dfae56693671bd1b23e8b6be0977891fbb7816b2df255f",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 43.35389462020934,
+        "r2": 0.16765025308087866,
+        "rmse": 65.8289278977709
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 5,
+      "sha256": "ff4552175ab07cb9555f0dd35fa1dc131eea3df927cdc2da591ad318631969bf",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.528129235013326,
+        "r2": 0.9952080890728868,
+        "rmse": 0.7145135660727128
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 5,
+      "sha256": "90f9f4e743018b87189786837b7a5bab363dcd708b42411a4e754b3f54602340",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/D_shared_weight_0.75/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7752808988764045,
+        "balanced_accuracy": 0.7603199174406605,
+        "brier": 0.14469038425908598,
+        "f1": 0.8148148148148148,
+        "failure_recall": 0.6578947368421053,
+        "roc_auc": 0.9091847265221878
+      },
+      "model": "D_shared_weight_0.75",
+      "seed": 5,
+      "sha256": "9c3956159e4be04ea13c6f8c96da17ede7254f83977a4c73680078d2b0b71b20",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 35.93715292105549,
+        "r2": 0.4650861147731029,
+        "rmse": 52.77227196571798
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 1,
+      "sha256": "c33c228705b19086606de604bab0f29082df3f1376bb8a7c2f3c64ee7ea315a2",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.6036205664316814,
+        "r2": 0.9926797526417857,
+        "rmse": 0.8831185125046089
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 1,
+      "sha256": "78fc7237c1576551d8307e5f558d859a35faab223b6c507c0222b72a25b99add",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.651685393258427,
+        "balanced_accuracy": 0.598813209494324,
+        "brier": 0.2542166199981368,
+        "f1": 0.7596899224806202,
+        "failure_recall": 0.23684210526315788,
+        "roc_auc": 0.6878224974200207
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 1,
+      "sha256": "bab5cc641f8601b4b3389c86604deece8c95a4a10b77094fcdbd11182feba741",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 35.87480536828781,
+        "r2": 0.45706416352466883,
+        "rmse": 53.16650478596504
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 2,
+      "sha256": "800c09bf40a85fb6bc7a0677d1a59dc9a9f90db1bfa6aba1f7c81f5b97ebdd04",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.9772027189572651,
+        "r2": 0.984236721665159,
+        "rmse": 1.2959235514252523
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 2,
+      "sha256": "20459f0611c68ca7cf0f40228d1827b46928ee1ed8b7924cfc80c7385e283146",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.797752808988764,
+        "balanced_accuracy": 0.78328173374613,
+        "brier": 0.1528839945574915,
+        "f1": 0.8333333333333334,
+        "failure_recall": 0.6842105263157895,
+        "roc_auc": 0.8931888544891641
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 2,
+      "sha256": "0b572711a9d6b9f3711bd6a1081c685229c1100fc7e469591a939f323e5fab2a",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 38.01310200264531,
+        "r2": 0.35185577537894175,
+        "rmse": 58.08977362095096
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 3,
+      "sha256": "c07d8a30f4aa2f0529ed99395efc37204f2a0c7f2071f9b1d7f3af278954578c",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.9445417440096535,
+        "r2": 0.9856155553576157,
+        "rmse": 1.2379487343885602
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 3,
+      "sha256": "720b77fa1dadb0d75629f83ee974a8a894f95efe89fc84e12f5b6c67933407a4",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7528089887640449,
+        "balanced_accuracy": 0.7373581011351908,
+        "brier": 0.15870167874428617,
+        "f1": 0.7962962962962963,
+        "failure_recall": 0.631578947368421,
+        "roc_auc": 0.869453044375645
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 3,
+      "sha256": "c0015b2336fc3d5c3065a573509a1ace8ab131d10eb31266f3cad81a9096481e",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 41.344515944549904,
+        "r2": 0.2966813896444156,
+        "rmse": 60.51177758715438
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 4,
+      "sha256": "0b6f075aaa6f4df4404f96f5e9997076a27ada2db75ea70f0f1dbe18cbd9ea11",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.6382120880444845,
+        "r2": 0.9922591889524438,
+        "rmse": 0.9081327622999045
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 4,
+      "sha256": "3c18e9ceb0394ece91b6109af959720a5940c2000554f7ae793cf76119829737",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7640449438202247,
+        "balanced_accuracy": 0.740454076367389,
+        "brier": 0.17702918805193837,
+        "f1": 0.8141592920353983,
+        "failure_recall": 0.5789473684210527,
+        "roc_auc": 0.8627450980392157
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 4,
+      "sha256": "fbc6bf890172f86485e619a500e88782aa56e7974eb37e1f75e2733816eefde0",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 41.869943603277214,
+        "r2": 0.3370827936552482,
+        "rmse": 58.748056244288136
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 5,
+      "sha256": "ce5201d4ceec5e6d77a8a22f7c853d8672c17cdb68e483f1f86a3522875e159c",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5662336796442669,
+        "r2": 0.9946941025239947,
+        "rmse": 0.7518575021840047
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 5,
+      "sha256": "98a9e3cad38a1438ddae31885c0b5d2f748b762cbed51bb4862d100767c3d4d0",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/E_shared_prior_gate/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6629213483146067,
+        "balanced_accuracy": 0.6153250773993808,
+        "brier": 0.24527620671268482,
+        "f1": 0.7619047619047619,
+        "failure_recall": 0.2894736842105263,
+        "roc_auc": 0.695046439628483
+      },
+      "model": "E_shared_prior_gate",
+      "seed": 5,
+      "sha256": "30adb1f659500963b8329853734abe8f4cb3a94c8e42f728b099b3339dd2d2f4",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_1/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 34.7856826202195,
+        "r2": 0.5190781332926508,
+        "rmse": 50.03813544181903
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 1,
+      "sha256": "42d79c0b980191c654ae1a0b7e9a8fc5ebe70dc16cfefb062d3558c4c1a16f27",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_1/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5766212165514629,
+        "r2": 0.9943327442966582,
+        "rmse": 0.7770384593751785
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 1,
+      "sha256": "f6f569317f2ccea5d987b79402645ba8d74eb2d4de2f063671407b997ab504ea",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_1/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.6741573033707865,
+        "balanced_accuracy": 0.6284829721362228,
+        "brier": 0.25478627284275396,
+        "f1": 0.768,
+        "failure_recall": 0.3157894736842105,
+        "roc_auc": 0.6599587203302374
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 1,
+      "sha256": "9c9935c7c3a507127d653679e7c05ada17cfb19bc68929810d94db2d095fdb79",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_2/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 34.33026381375439,
+        "r2": 0.5022379470533398,
+        "rmse": 50.90667698746624
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 2,
+      "sha256": "a0f88a5f979e9377d2c3244d5f441ceef06a7632701b394bc3a54bf68d24103d",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_2/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 1.4442407361666363,
+        "r2": 0.9680238840884131,
+        "rmse": 1.845733375092071
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 2,
+      "sha256": "197e2e7184dca0a294db472619a57f7105f3c9eb44a16a5d52f3c79fd5865c99",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_2/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.8089887640449438,
+        "balanced_accuracy": 0.7964396284829721,
+        "brier": 0.14417362901865935,
+        "f1": 0.8411214953271028,
+        "failure_recall": 0.7105263157894737,
+        "roc_auc": 0.9081527347781218
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 2,
+      "sha256": "8a8b2ace01038bb9a0703fbdd6451197a7f588fff0ddb084e7a45aafedc2a859",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_3/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 33.36012500118772,
+        "r2": 0.4822982477587128,
+        "rmse": 51.91629286892956
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 3,
+      "sha256": "43a4ae46478b60b739fec569093f5560028b6a6cd4200ce29b5c15bb50e96c57",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_3/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.664346532122294,
+        "r2": 0.993207572861912,
+        "rmse": 0.8506846665517089
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 3,
+      "sha256": "e2d2e6180e11441ad1b61f35ae2085001f13bb2458ad07f089e049aebf6519ab",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_3/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7191011235955056,
+        "balanced_accuracy": 0.6945304437564499,
+        "brier": 0.1704491087434615,
+        "f1": 0.7787610619469026,
+        "failure_recall": 0.5263157894736842,
+        "roc_auc": 0.8534571723426213
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 3,
+      "sha256": "4dbf13d8c5a795b1962edf00d9998a857fcaa54c26f48f71f242b7976a2a08ff",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_4/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 38.78956748185346,
+        "r2": 0.2847976161578153,
+        "rmse": 61.02086123796642
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 4,
+      "sha256": "c8217ff580b31fd216e1f333a8c59fa4b2784b6b49c466a5e161cbd44cd357c0",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_4/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.5683374134063721,
+        "r2": 0.9936428673597455,
+        "rmse": 0.82297519794867
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 4,
+      "sha256": "b231a2a435bb76f3d109a6abbae23d0bc90c0545f88030c7f344ab9ab5233dbb",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_4/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7191011235955056,
+        "balanced_accuracy": 0.6811145510835913,
+        "brier": 0.21187561782234898,
+        "f1": 0.7933884297520661,
+        "failure_recall": 0.42105263157894735,
+        "roc_auc": 0.7543859649122807
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 4,
+      "sha256": "61fac12925d642cb961ecdb89e3c8713cdc8e3d0a7d70d73545e0286ff318c4c",
+      "task": "slope"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_5/rock_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 43.357095602688034,
+        "r2": 0.21973330938864544,
+        "rmse": 63.73608596705176
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 5,
+      "sha256": "e4cf8e4bde6e44c85e07b0a1b2896bbd3784d4acd3089a5d07e7ce052aa1d6b3",
+      "task": "rock"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_5/settlement_aggregate.npz": {
+      "metrics_recomputed": {
+        "mae": 0.858182255077362,
+        "r2": 0.9889862712686974,
+        "rmse": 1.083236532596751
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 5,
+      "sha256": "c307450188930a05874e41078424cb216b2af13a573a4b5eb999bccfe063b6c5",
+      "task": "settlement"
+    },
+    "evaluation/runs/benchmark_v3/split_42/predictions/F_independent_prior_gate/seed_5/slope_aggregate.npz": {
+      "metrics_recomputed": {
+        "accuracy": 0.7415730337078652,
+        "balanced_accuracy": 0.7141382868937048,
+        "brier": 0.1605338192024828,
+        "f1": 0.8,
+        "failure_recall": 0.5263157894736842,
+        "roc_auc": 0.8735810113519091
+      },
+      "model": "F_independent_prior_gate",
+      "seed": 5,
+      "sha256": "53dd32213e16173da4b66e26fd646085da62d810653fc103f915eb858582a980",
+      "task": "slope"
+    }
+  },
+  "split_seed": 42,
+  "tables": [
+    "tab:revision-benchmark-e-f-weight",
+    "tab:revision-weight"
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "description": "Descriptive statistics on raw, retained analysis rows before imputation or standardization. n is variable-specific finite count; IQR is Q3 minus Q1 using linear-interpolated empirical percentiles.",
+  "retained_analysis_counts": {
+    "slope": 507,
+    "rock": 3976,
+    "settlement": 500
+  },
+  "tasks": {
+    "slope": {
+      "n_rows": 507,
+      "source": "dataset/slope_stability_dataset/slope_stability_684case_real_dataset.csv",
+      "source_sha256": "a1d4e715cf704ef9aafa24a5eec9aedee1581cd29a64c548d9b9db354372ac82",
+      "predictors": {
+        "unit_weight_kNm3": {
+          "label": "Unit weight",
+          "unit": "kN m$^{-3}$",
+          "n_nonmissing": 507,
+          "median": 21.36,
+          "q1": 19.0924,
+          "q3": 25.0,
+          "iqr": 5.907599999999999,
+          "min": 10.06,
+          "max": 220.0
+        },
+        "cohesion_kPa": {
+          "label": "Cohesion",
+          "unit": "kPa",
+          "n_nonmissing": 503,
+          "median": 25.0,
+          "q1": 12.0,
+          "q3": 40.86,
+          "iqr": 28.86,
+          "min": 0.0,
+          "max": 300.0
+        },
+        "friction_angle_deg": {
+          "label": "Friction angle",
+          "unit": "$^\\circ$",
+          "n_nonmissing": 507,
+          "median": 29.1,
+          "q1": 21.0,
+          "q3": 35.004999999999995,
+          "iqr": 14.004999999999995,
+          "min": 0.0,
+          "max": 48.54
+        },
+        "slope_angle_deg": {
+          "label": "Slope angle",
+          "unit": "$^\\circ$",
+          "n_nonmissing": 507,
+          "median": 35.0,
+          "q1": 29.998,
+          "q3": 44.66,
+          "iqr": 14.661999999999995,
+          "min": 5.3,
+          "max": 65.0
+        },
+        "slope_height_m": {
+          "label": "Slope height",
+          "unit": "m",
+          "n_nonmissing": 506,
+          "median": 90.61500000000001,
+          "q1": 30.6,
+          "q3": 364.75,
+          "iqr": 334.15,
+          "min": 3.45,
+          "max": 5650.0
+        },
+        "pore_pressure_ratio": {
+          "label": "Pore-pressure ratio",
+          "unit": "dimensionless",
+          "n_nonmissing": 346,
+          "median": 0.25,
+          "q1": 0.2325,
+          "q3": 0.38,
+          "iqr": 0.1475,
+          "min": 0.0,
+          "max": 0.75
+        }
+      },
+      "target_class_counts": {
+        "Stable": 264,
+        "Failure": 243
+      }
+    },
+    "rock": {
+      "n_rows": 3976,
+      "source": "dataset/Rock_slope_(Hoek_Brown)/ROCK_sc_10.xlsx",
+      "source_sha256": "8dcaeefc8fe082f521ae536d0bab554080a40a190a9e76512a0726df47f7b28f",
+      "predictors": {
+        "rho_d_g_cm3": {
+          "label": "Dry density $\\rho_d$",
+          "unit": "g cm$^{-3}$",
+          "n_nonmissing": 1886,
+          "median": 2.58,
+          "q1": 2.35,
+          "q3": 2.67,
+          "iqr": 0.31999999999999984,
+          "min": 0.45,
+          "max": 3.61
+        },
+        "porosity_percent": {
+          "label": "Porosity $n$",
+          "unit": "\\%",
+          "n_nonmissing": 1356,
+          "median": 3.035,
+          "q1": 0.64,
+          "q3": 10.425,
+          "iqr": 9.785,
+          "min": 0.01,
+          "max": 41.8
+        },
+        "Vp_km_s": {
+          "label": "P-wave velocity $V_p$",
+          "unit": "km s$^{-1}$",
+          "n_nonmissing": 2340,
+          "median": 4.554,
+          "q1": 3.1061225,
+          "q3": 5.49,
+          "iqr": 2.3838775,
+          "min": 0.375,
+          "max": 8.55
+        },
+        "Is50_MPa": {
+          "label": "Point-load index $I_{s(50)}$",
+          "unit": "MPa",
+          "n_nonmissing": 2337,
+          "median": 3.24,
+          "q1": 1.93,
+          "q3": 5.21,
+          "iqr": 3.2800000000000002,
+          "min": 0.01625,
+          "max": 30.55
+        },
+        "E_source_units": {
+          "label": "Young's modulus $E$",
+          "unit": "GPa$^a$",
+          "n_nonmissing": 950,
+          "median": 10.705,
+          "q1": 2.8585,
+          "q3": 37.81875,
+          "iqr": 34.96025,
+          "min": 0.03,
+          "max": 183.3
+        }
+      },
+      "target": {
+        "label": "Uniaxial compressive strength $\\sigma_c$",
+        "unit": "MPa",
+        "n_nonmissing": 3976,
+        "median": 68.0,
+        "q1": 33.845,
+        "q3": 113.95,
+        "iqr": 80.105,
+        "min": 0.27,
+        "max": 560.31
+      }
+    },
+    "settlement": {
+      "n_rows": 500,
+      "source": "dataset/geotechnical_settlement_dataset/geotechnical_settlement_dataset.csv",
+      "source_sha256": "8aebf0dcc0d4bed2d00ef890f65db2c93a754767c842c31aede3ccd2cec214af",
+      "predictors": {
+        "Depth (m)": {
+          "label": "Depth",
+          "unit": "m",
+          "n_nonmissing": 500,
+          "median": 4.98,
+          "q1": 2.6775,
+          "q3": 7.3975,
+          "iqr": 4.72,
+          "min": 0.54,
+          "max": 10.0
+        },
+        "Moisture Content (%)": {
+          "label": "Moisture content",
+          "unit": "\\%",
+          "n_nonmissing": 500,
+          "median": 22.81,
+          "q1": 13.434999999999999,
+          "q3": 30.81,
+          "iqr": 17.375,
+          "min": 5.11,
+          "max": 39.94
+        },
+        "SPT N-value": {
+          "label": "SPT $N$-value",
+          "unit": "dimensionless",
+          "n_nonmissing": 500,
+          "median": 19.0,
+          "q1": 13.0,
+          "q3": 31.0,
+          "iqr": 18.0,
+          "min": 5.0,
+          "max": 49.0
+        },
+        "Foundation Width B (m)": {
+          "label": "Foundation width $B$",
+          "unit": "m",
+          "n_nonmissing": 500,
+          "median": 1.74,
+          "q1": 1.1724999999999999,
+          "q3": 2.36,
+          "iqr": 1.1875,
+          "min": 0.5,
+          "max": 2.99
+        },
+        "Applied Load q (kPa)": {
+          "label": "Applied load $q$",
+          "unit": "kPa",
+          "n_nonmissing": 500,
+          "median": 175.465,
+          "q1": 114.95750000000001,
+          "q3": 241.975,
+          "iqr": 127.01749999999998,
+          "min": 50.0,
+          "max": 299.46
+        },
+        "Elastic Modulus E (MPa)": {
+          "label": "Elastic modulus $E$",
+          "unit": "MPa",
+          "n_nonmissing": 500,
+          "median": 44.97,
+          "q1": 21.33,
+          "q3": 83.675,
+          "iqr": 62.345,
+          "min": 6.64,
+          "max": 148.25
+        },
+        "Influence Factor Is": {
+          "label": "Influence factor $I_s$",
+          "unit": "dimensionless",
+          "n_nonmissing": 500,
+          "median": 1.058,
+          "q1": 1.002,
+          "q3": 1.136,
+          "iqr": 0.1339999999999999,
+          "min": 0.818,
+          "max": 1.2
+        }
+      },
+      "target": {
+        "label": "Settlement $S$",
+        "unit": "mm",
+        "n_nonmissing": 500,
+        "median": 5.4399999999999995,
+        "q1": 2.7975,
+        "q3": 11.85,
+        "iqr": 9.0525,
+        "min": 0.1,
+        "max": 74.22
+      },
+      "soil_type_counts": {
+        "Clay": 179,
+        "Sand": 190,
+        "Silt": 131
+      }
+    }
+  },
+  "unit_notes": {
+    "rock_vp": "The workbook stores Vp numerically in m/s; values were divided by 1000 to report km/s, matching the unit stated for the accompanying database paper.",
+    "rock_modulus": "The accompanying database paper reports E in GPa. E enters the rock model only after training-fitted standardization and is not used in the rock prior."
+  }
+}
