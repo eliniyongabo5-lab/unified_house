@@ -126,6 +126,21 @@ def collect() -> dict:
             if stable + failure != n_rows:
                 raise ValueError("Unexpected slope class encoding")
             entry["target_class_counts"] = {"Stable": stable, "Failure": failure}
+            unit_weights = np.asarray(task.raw[:, 0], dtype=float)
+            heights = np.asarray(task.raw[:, 4], dtype=float)
+            unusual_weights = sorted(float(v) for v in unit_weights[np.isin(unit_weights, [200, 220])])
+            outlier_summary = {
+                "unit_weights_200_or_220_count": int(len(unusual_weights)),
+                "unit_weights_200_or_220_values": unusual_weights,
+                "heights_above_1000_count": int(np.count_nonzero(heights > 1000)),
+                "maximum_height": float(np.nanmax(heights)),
+            }
+            if (outlier_summary["unit_weights_200_or_220_count"] != 2
+                    or outlier_summary["unit_weights_200_or_220_values"] != [200.0, 220.0]
+                    or outlier_summary["heights_above_1000_count"] != 29
+                    or outlier_summary["maximum_height"] != 5650):
+                raise ValueError(f"Unexpected retained slope outlier summary: {outlier_summary}")
+            entry["outlier_summary"] = outlier_summary
         if name == "settlement":
             counts: dict[str, int] = {}
             for soil_type in task.extras["soil_type"]:
@@ -176,7 +191,7 @@ def render_tex(data: dict) -> str:
             [
                 r"\begin{table}[htbp]",
                 r"\centering\footnotesize", r"\ifrevisionmarks\color{blue}\fi",
-                rf"\caption{{Numeric predictor distributions for {name.title()} (retained analysis rows).\label{{tab:descriptive_{name}}}}}",
+                rf"\caption{{Numeric predictor{' and target' if name in TARGETS else ''} distributions for {name.title()} (retained analysis rows).\label{{tab:descriptive_{name}}}}}",
                 r"\begin{tabularx}{\textwidth}{Xlrrrrr}",
                 r"\toprule",
                 r"Variable & Unit & $n$ & Median & IQR & Minimum & Maximum \\",
@@ -201,13 +216,34 @@ def render_tex(data: dict) -> str:
                     f"{tex_num(target['max'])} " + r"\\",
                 ]
             )
-        lines.extend([r"\bottomrule", r"\end{tabularx}", r"\end{table}", ""])
+        lines.extend([r"\bottomrule", r"\end{tabularx}"])
+        if name == "rock":
+            lines.append(
+                r"\par\vspace{3pt}\raggedright\scriptsize\textit{Notes:} "
+                r"$V_p$ was divided by 1000 from the workbook's m/s values to report km/s, "
+                r"matching the unit stated in the accompanying database paper. $^a$ The "
+                r"accompanying database paper reports $E$ in GPa; it enters the rock model "
+                r"only after training-fitted standardization and is not used in the rock prior."
+            )
+        lines.extend([r"\end{table}", ""])
 
         if name == "slope":
             counts = task["target_class_counts"]
             lines.append(
                 f"The slope target comprises {counts['Stable']} Stable and "
                 f"{counts['Failure']} Failure cases (total $n={task['n_rows']}$)."
+            )
+            outliers = task["outlier_summary"]
+            lines.append(
+                f"Two CSV records report unit weights of 200 and 220~kN\\,m$^{{-3}}$, "
+                f"whereas Jiang et al.'s supplementary table reports 20 and 22~kN\\,m$^{{-3}}$ "
+                f"for the corresponding cases \\citep{{jiang2026}}. "
+                f"{outliers['heights_above_1000_count']} CSV records report heights above "
+                f"1000~m (maximum {outliers['maximum_height']:.0f}~m); the source table gives "
+                f"565~m for the maximum-height case. The reported experiments retain the "
+                f"supplied CSV values, which enter both standardized neural inputs and the "
+                f"$\\gamma H$ term of the infinite-slope prior. The slope results therefore "
+                f"apply to the supplied benchmark."
             )
         elif name == "settlement":
             category_counts = "; ".join(
@@ -217,13 +253,7 @@ def render_tex(data: dict) -> str:
             lines.append("Settlement soil-type counts are: " + category_counts + ".")
         lines.append("")
 
-    lines.extend(
-        [
-            r"\noindent\textit{Notes:} For rock, $V_p$ was divided by 1000 from the workbook's m/s values to report km/s, matching the unit stated in the accompanying database paper. $^a$ The accompanying database paper reports $E$ in GPa; it enters the rock model only after training-fitted standardization and is not used in the rock prior.",
-            "",
-        ]
-    )
-    return "\n".join(lines)
+    return "\n".join(lines).rstrip("\n")
 
 
 def main() -> None:

@@ -81,6 +81,15 @@
       "target_class_counts": {
         "Stable": 264,
         "Failure": 243
+      },
+      "outlier_summary": {
+        "unit_weights_200_or_220_count": 2,
+        "unit_weights_200_or_220_values": [
+          200.0,
+          220.0
+        ],
+        "heights_above_1000_count": 29,
+        "maximum_height": 5650.0
       }
     },
     "rock": {

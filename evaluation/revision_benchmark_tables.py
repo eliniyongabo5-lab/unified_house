@@ -56,7 +56,11 @@ def summarize(values: list[float]) -> dict[str, float | int | None]:
 
 
 def fmt(summary: dict[str, float | int | None], digits: int) -> str:
-    return f"{summary['mean']:.{digits}f} ({summary['sample_sd']:.{digits}f})"
+    def tex_number(value: float) -> str:
+        formatted = f"{abs(value):.{digits}f}"
+        return f"$-$" + formatted if value < 0 else formatted
+
+    return f"{tex_number(summary['mean'])} ({tex_number(summary['sample_sd'])})"
 
 
 def resolve_saved_path(raw_path: str) -> Path:
