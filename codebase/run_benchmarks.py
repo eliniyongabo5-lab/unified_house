@@ -1,4 +1,4 @@
-"""Versioned, resumable proposal experiments; never modifies corrected_v1.
+"""Versioned, resumable proposal experiments; never modifies corrected_v2.
 
 Selection uses train/validation only. All test scoring is a final, separate phase.
 The test sets were inspected in the earlier paper, so this is an exploratory
@@ -51,7 +51,7 @@ def digest(path):
 
 def historical_hashes():
     return {str(p.relative_to(ROOT)): digest(p)
-            for p in sorted((ROOT / "evaluation/runs/corrected_v1").rglob("*")) if p.is_file()}
+            for p in sorted((ROOT / "evaluation/runs/corrected_v2").rglob("*")) if p.is_file()}
 
 
 def validate_output(output, protected):
@@ -201,7 +201,7 @@ def subgroup_metrics(task, t, idx, pred):
 def perturbation_diagnostics(task, t, predictor):
     specs = {"slope": [(1, "multiply", 1), (2, "add", 1)],
              "rock": [(3, "multiply", 1)],
-             "settlement": [(4, "multiply", 1), (5, "multiply", -1)]}[task]
+             "settlement": [(3, "multiply", 1), (4, "multiply", -1)]}[task]
     results = {}
     idx = t.split["test"]
     for column, mode, direction in specs:
@@ -284,7 +284,7 @@ def evaluate_split(seed, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=ROOT / "evaluation/runs/benchmark_v3")
+    parser.add_argument("--output", type=Path, default=ROOT / "evaluation/runs/benchmark_v4")
     parser.add_argument("--split-seeds", type=int, nargs="+", default=[42, 137, 271])
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3, 4, 5])
     parser.add_argument("--phase", choices=["fit", "evaluate", "all"], default="all")
@@ -293,11 +293,11 @@ def main():
         parser.error("Split seeds and training seeds must each be unique")
     torch.set_num_threads(1)
     output = args.output.resolve()
-    validate_output(output, ROOT / "evaluation/runs/corrected_v1")
+    validate_output(output, ROOT / "evaluation/runs/corrected_v2")
     output.mkdir(parents=True, exist_ok=True)
     code = [Path(__file__), Path(__file__).with_name("benchmark_neural.py"),
             Path(__file__).with_name("benchmark_classical.py"), Path(rd.__file__), Path(legacy.__file__)]
-    protocol = {"version": "benchmark_v3", "split_seeds": args.split_seeds, "training_seeds": args.seeds,
+    protocol = {"version": "benchmark_v4", "split_seeds": args.split_seeds, "training_seeds": args.seeds,
                 "neural_tuning_seeds": [101, 102], "neural_tuning_grid": TUNING_GRID,
                 "base_spec": BASE_SPEC, "variants": VARIANTS,
                 "code_sha256": {p.name: digest(p) for p in code},

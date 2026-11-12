@@ -1,0 +1,131 @@
+{
+  "candidates": [
+    {
+      "candidate": 0,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 16,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        0.26227377851804096,
+        0.346343328555425
+      ],
+      "mean_selection_loss": 0.304308553536733
+    },
+    {
+      "candidate": 1,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 16,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "values": [
+        0.3111049048602581,
+        0.3197726259628932
+      ],
+      "mean_selection_loss": 0.3154387654115757
+    },
+    {
+      "candidate": 2,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "values": [
+        0.29000737766424817,
+        0.30608125776052475
+      ],
+      "mean_selection_loss": 0.2980443177123865
+    },
+    {
+      "candidate": 3,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        0.2845201591650645,
+        0.30781370401382446
+      ],
+      "mean_selection_loss": 0.2961669315894445
+    },
+    {
+      "candidate": 4,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        0.3217702309290568,
+        0.2644609411557515
+      ],
+      "mean_selection_loss": 0.2931155860424042
+    },
+    {
+      "candidate": 5,
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "values": [
+        0.3165407379468282,
+        0.25732577840487164
+      ],
+      "mean_selection_loss": 0.2869332581758499
+    }
+  ],
+  "selected": {
+    "candidate": 5,
+    "spec": {
+      "shared": true,
+      "physics": true,
+      "gate": true,
+      "width": 64,
+      "dropout": 0.1,
+      "prior_weight": 0.25,
+      "lr": 0.003,
+      "weight_decay": 0.001
+    },
+    "values": [
+      0.3165407379468282,
+      0.25732577840487164
+    ],
+    "mean_selection_loss": 0.2869332581758499
+  },
+  "criterion": "equal average validation task loss"
+}

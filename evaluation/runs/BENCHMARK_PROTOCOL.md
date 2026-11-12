@@ -2,10 +2,14 @@
 
 This extension tests whether Unified House adds value beyond stronger single-task
 models and whether its gains come from shared training or from prior fusion.
-The original `evaluation/runs/corrected_v1` results remain the paper's historical
-experiment record. The verified results belong to `evaluation/runs/benchmark_v3`.
-The preceding `benchmark_v2` batch is retained as an implementation-check run;
-v3 adds stricter output/resume safeguards with the same experiment settings.
+Third-round revision (November 2026): all runs were repeated on the corrected
+data. Slope records with unit weight above 30 kN/m3 or height above 300 m are
+excluded, and the settlement task uses 189 field-measured settlements (Shahin
+2003, Appendix A) instead of the withdrawn formula-generated CSV. The A-E record
+is `evaluation/runs/corrected_v2`, this extension is `evaluation/runs/benchmark_v4`,
+and the monotone variants are `evaluation/runs/monotone_v2`. Earlier runs
+(corrected_v1, benchmark_v3, monotone_v1) used the withdrawn data and remain only
+in the Git history.
 
 ## Questions and controls
 
@@ -24,7 +28,7 @@ v3 adds stricter output/resume safeguards with the same experiment settings.
 6. Are conclusions stable to partitions? Repeat the main controls and tuning on
    split seeds 42, 137 and 271. Rock separates publication groups. Slope always
    holds file group 2 out and varies the training/validation division within
-   group 1. Settlement uses random rows because source identifiers are absent.
+   group 1. Settlement holds out whole sites (120 site groups).
 7. Does a simple calibrated settlement formula explain the apparent neural gain?
    Fit an affine correction of the prior on training records only.
 
@@ -81,9 +85,9 @@ perturbations on the same prior-valid cases for classical and neural models.
 These finite perturbations are diagnostics, not physical guarantees.
 
 The previously inspected test data make this an exploratory extension, not an
-untouched confirmatory test. The unknown settlement provenance and unverified
-slope source-code meaning remain unresolved. A calibrated formula's success
-does not prove synthetic data generation. External data are needed for claims
+untouched confirmatory test. Settlement provenance is documented in
+`evaluation/settlement_provenance_check.py`; the meaning of the slope source
+codes remains unverified. External data are needed for claims
 about independent engineering projects.
 
 ## Commands

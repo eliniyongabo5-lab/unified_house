@@ -13,7 +13,7 @@ from sklearn.metrics import silhouette_score
 
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNS = ROOT / "evaluation" / "runs" / "corrected_v1"
+RUNS = ROOT / "evaluation" / "runs" / "corrected_v2"
 OUT = ROOT / "evaluation" / "analysis"
 FIGURE = ROOT / "paper" / "figures" / "shared_embedding_pca.pdf"
 

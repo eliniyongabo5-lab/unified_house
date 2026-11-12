@@ -1,7 +1,7 @@
 """Summarize raw retained analysis data for Reviewer 1's descriptive-statistics request.
 
 This reads the same cleaned analysis sets as codebase/revised_data.py. It does not
-fit or load models, preprocess/impute values, or alter the corrected_v1 run.
+fit or load models, preprocess/impute values, or alter the corrected_v2 run.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 JSON_OUT = ROOT / "revision_2026-11-01" / "descriptive_stats.json"
 TEX_OUT = ROOT / "paper" / "revision_data_summary.tex"
-EXPECTED_COUNTS = {"slope": 507, "rock": 3976, "settlement": 500}
+EXPECTED_COUNTS = {"slope": 348, "rock": 3976, "settlement": 189}
 
 VARIABLES = {
     "slope": [
@@ -36,19 +36,18 @@ VARIABLES = {
         ("Young's modulus $E$", "GPa$^a$"),
     ],
     "settlement": [
-        ("Depth", "m"),
-        ("Moisture content", "\\%"),
-        ("SPT $N$-value", "dimensionless"),
-        ("Foundation width $B$", "m"),
-        ("Applied load $q$", "kPa"),
-        ("Elastic modulus $E$", "MPa"),
-        ("Influence factor $I_s$", "dimensionless"),
+        ("Footing width $B$", "m"),
+        ("Length-to-width ratio $L/B$", "dimensionless"),
+        ("Embedment ratio $D_f/B$", "dimensionless"),
+        ("Net applied pressure $q$", "kPa"),
+        ("Average SPT blow count $N$", "blows/0.3 m"),
+        ("Water-table depth $d_w$", "m$^b$"),
     ],
 }
 
 TARGETS = {
     "rock": ("Uniaxial compressive strength $\\sigma_c$", "MPa"),
-    "settlement": ("Settlement $S$", "mm"),
+    "settlement": ("Measured settlement $S$", "mm"),
 }
 
 
@@ -75,14 +74,14 @@ def summarize(values: np.ndarray) -> dict:
 
 def collect() -> dict:
     # Reuse the exact row exclusions, headers, and Vp unit conversion used by
-    # corrected_v1. Suppress bytecode so the script creates only its two outputs.
+    # corrected_v2. Suppress bytecode so the script creates only its two outputs.
     sys.dont_write_bytecode = True
     sys.path.insert(0, str(ROOT / "codebase"))
     from revised_data import load_raw
 
     tasks = load_raw()
     corrected_manifest = json.loads(
-        (ROOT / "evaluation" / "runs" / "corrected_v1" / "prepared" / "splits.json")
+        (ROOT / "evaluation" / "runs" / "corrected_v2" / "prepared" / "splits.json")
         .read_text(encoding="utf-8")
     )
     result = {
@@ -100,7 +99,7 @@ def collect() -> dict:
             raise ValueError(f"{name}: expected {EXPECTED_COUNTS[name]} retained rows, got {n_rows}")
         recorded = corrected_manifest["tasks"][name]
         if recorded["n"] != n_rows or recorded["sha256"] != task.extras["sha256"]:
-            raise ValueError(f"{name}: source hash or retained count differs from corrected_v1 record")
+            raise ValueError(f"{name}: source hash or retained count differs from corrected_v2 record")
         if not np.isfinite(task.target).all():
             raise ValueError(f"{name}: retained target contains missing or non-finite values")
         result["retained_analysis_counts"][name] = n_rows
@@ -126,26 +125,17 @@ def collect() -> dict:
             if stable + failure != n_rows:
                 raise ValueError("Unexpected slope class encoding")
             entry["target_class_counts"] = {"Stable": stable, "Failure": failure}
-            unit_weights = np.asarray(task.raw[:, 0], dtype=float)
-            heights = np.asarray(task.raw[:, 4], dtype=float)
-            unusual_weights = sorted(float(v) for v in unit_weights[np.isin(unit_weights, [200, 220])])
-            outlier_summary = {
-                "unit_weights_200_or_220_count": int(len(unusual_weights)),
-                "unit_weights_200_or_220_values": unusual_weights,
-                "heights_above_1000_count": int(np.count_nonzero(heights > 1000)),
-                "maximum_height": float(np.nanmax(heights)),
-            }
-            if (outlier_summary["unit_weights_200_or_220_count"] != 2
-                    or outlier_summary["unit_weights_200_or_220_values"] != [200.0, 220.0]
-                    or outlier_summary["heights_above_1000_count"] != 29
-                    or outlier_summary["maximum_height"] != 5650):
-                raise ValueError(f"Unexpected retained slope outlier summary: {outlier_summary}")
-            entry["outlier_summary"] = outlier_summary
+            excluded = task.extras["plausibility_excluded_case_no"]
+            entry["plausibility_screen"] = {"excluded_case_numbers": excluded, "n_excluded": len(excluded),
+                                            "max_unit_weight_kN_m3": 30.0, "max_height_m": 300.0}
+            if len(excluded) != 159 or np.nanmax(task.raw[:, 0]) > 30 or np.nanmax(task.raw[:, 4]) > 300:
+                raise ValueError("Unexpected slope plausibility screen")
         if name == "settlement":
             counts: dict[str, int] = {}
-            for soil_type in task.extras["soil_type"]:
-                counts[soil_type] = counts.get(soil_type, 0) + 1
-            entry["soil_type_counts"] = dict(sorted(counts.items()))
+            for reference in task.extras["reference"]:
+                counts[reference] = counts.get(reference, 0) + 1
+            entry["source_counts"] = dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+            entry["n_sites"] = task.extras["n_sites"]
         result["tasks"][name] = entry
     result["unit_notes"] = {
         "rock_vp": (
@@ -179,8 +169,8 @@ def render_tex(data: dict) -> str:
             "summarize the retained analysis rows before imputation or standardization. "
             "For each numeric variable, $n$ is the number of finite observations and IQR is "
             "$Q_3-Q_1$, calculated from linear-interpolated empirical quartiles. Slope classes and settlement "
-            "soil categories are reported as counts. The analysis sets contain 507 slope, "
-            "3976 rock, and 500 settlement records, following the exclusions described "
+            "source compilations are reported as counts. The analysis sets contain 348 slope, "
+            "3976 rock, and 189 settlement records, following the exclusions described "
             "in Section~\\ref{sec:data_sources}."
         ),
     ]
@@ -225,6 +215,13 @@ def render_tex(data: dict) -> str:
                 r"accompanying database paper reports $E$ in GPa; it enters the rock model "
                 r"only after training-fitted standardization and is not used in the rock prior."
             )
+        if name == "settlement":
+            lines.append(
+                r"\par\vspace{3pt}\raggedright\scriptsize\textit{Notes:} $^b$ As tabulated in \\citet{shahin2003thesis}, "
+                r"including the sign convention of the source; only single numeric entries are used, and ranges, "
+                r"bounds, and descriptors such as ``deep'' or ``dry'' are treated as missing. Footings without a "
+                r"reported length are assigned $L=B$."
+            )
         lines.extend([r"\end{table}", ""])
 
         if name == "slope":
@@ -233,24 +230,22 @@ def render_tex(data: dict) -> str:
                 f"The slope target comprises {counts['Stable']} Stable and "
                 f"{counts['Failure']} Failure cases (total $n={task['n_rows']}$)."
             )
-            outliers = task["outlier_summary"]
+            screen = task["plausibility_screen"]
             lines.append(
-                f"Two CSV records report unit weights of 200 and 220~kN\\,m$^{{-3}}$, "
-                f"whereas Jiang et al.'s supplementary table reports 20 and 22~kN\\,m$^{{-3}}$ "
-                f"for the corresponding cases \\citep{{jiang2026}}. "
-                f"{outliers['heights_above_1000_count']} CSV records report heights above "
-                f"1000~m (maximum {outliers['maximum_height']:.0f}~m); the source table gives "
-                f"565~m for the maximum-height case. The reported experiments retain the "
-                f"supplied CSV values, which enter both standardized neural inputs and the "
-                f"$\\gamma H$ term of the infinite-slope prior. The slope results therefore "
-                f"apply to the supplied benchmark."
+                f"These rows remain after the plausibility screen in Section~\\ref{{sec:data_sources}}, "
+                f"which excluded {screen['n_excluded']} supplied records with unit weight above "
+                f"{screen['max_unit_weight_kN_m3']:.0f}~kN\\,m$^{{-3}}$ or height above "
+                f"{screen['max_height_m']:.0f}~m."
             )
         elif name == "settlement":
             category_counts = "; ".join(
                 f"{tex_escape(category)} ($n={count}$)"
-                for category, count in task["soil_type_counts"].items()
+                for category, count in task["source_counts"].items()
             )
-            lines.append("Settlement soil-type counts are: " + category_counts + ".")
+            lines.append(
+                "Settlement records by original compilation: " + category_counts +
+                f". The {task['n_rows']} records form {task['n_sites']} site groups."
+            )
         lines.append("")
 
     return "\n".join(lines).rstrip("\n")

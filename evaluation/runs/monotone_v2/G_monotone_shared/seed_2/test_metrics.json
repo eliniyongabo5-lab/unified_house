@@ -1,0 +1,65 @@
+{
+  "config": "G_monotone_shared",
+  "seed": 2,
+  "tasks": {
+    "slope": {
+      "n_test": 88,
+      "metrics": {
+        "accuracy": 0.7272727272727273,
+        "balanced_accuracy": 0.7127715951245364,
+        "f1": 0.7735849056603774,
+        "roc_auc": 0.7959724430312666
+      },
+      "mean_gate_weight_valid": 0.13830913603305817,
+      "diagnostics": {
+        "cohesion_kPa": {
+          "n": 70,
+          "violations": 0,
+          "rate": 0.0
+        },
+        "friction_angle_deg": {
+          "n": 70,
+          "violations": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "rock": {
+      "n_test": 608,
+      "metrics": {
+        "mae": 35.71663240083162,
+        "rmse": 53.820832741387754,
+        "r2": 0.44361794568753576
+      },
+      "mean_gate_weight_valid": 0.45801079273223877,
+      "diagnostics": {
+        "Is50_MPa": {
+          "n": 267,
+          "violations": 21,
+          "rate": 0.07865168539325842
+        }
+      }
+    },
+    "settlement": {
+      "n_test": 20,
+      "metrics": {
+        "mae": 5.7036265742778784,
+        "rmse": 7.283679583670848,
+        "r2": 0.8744040612544692
+      },
+      "mean_gate_weight_valid": 0.35651618242263794,
+      "diagnostics": {
+        "q_net_kPa": {
+          "n": 20,
+          "violations": 1,
+          "rate": 0.05
+        },
+        "SPT_N": {
+          "n": 20,
+          "violations": 2,
+          "rate": 0.1
+        }
+      }
+    }
+  }
+}

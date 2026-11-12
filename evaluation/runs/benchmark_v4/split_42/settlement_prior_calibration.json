@@ -1,0 +1,7 @@
+{
+  "coefficient": 0.5988401717245297,
+  "intercept": 5.710947136069588,
+  "fit_partition": "train",
+  "n_valid_train": 148,
+  "invalid_prior_fallback": 17.401351351351348
+}

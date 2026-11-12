@@ -18,7 +18,7 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_RUN_DIR = HERE / "runs" / "benchmark_v3"
+DEFAULT_RUN_DIR = HERE / "runs" / "benchmark_v4"
 PRIMARY_SPLIT = 42
 
 TASK_SPECS = {
@@ -53,8 +53,8 @@ DIAGNOSTICS = (
     ("slope", "cohesion_kPa", "Slope: cohesion"),
     ("slope", "friction_angle_deg", "Slope: friction angle"),
     ("rock", "Is50_MPa", "Rock: point-load index"),
-    ("settlement", "Applied Load q (kPa)", "Settlement: applied load"),
-    ("settlement", "Elastic Modulus E (MPa)", "Settlement: elastic modulus"),
+    ("settlement", "q_net_kPa", "Settlement: net pressure"),
+    ("settlement", "SPT_N", "Settlement: SPT blow count"),
 )
 PHYSICS_MODELS = (
     ("C_shared", "aggregate"),

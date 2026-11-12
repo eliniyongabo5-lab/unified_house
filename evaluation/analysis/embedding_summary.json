@@ -1,62 +1,62 @@
 {
   "1": {
     "n": {
-      "slope": 89,
+      "slope": 88,
       "rock": 608,
-      "settlement": 75
+      "settlement": 20
     },
     "pca_variance_ratio": [
-      0.48395785689353943,
-      0.35473331809043884
+      0.36784783005714417,
+      0.26547491550445557
     ],
-    "task_silhouette_standardized_embedding": 0.47163549065589905
+    "task_silhouette_standardized_embedding": 0.30182597041130066
   },
   "2": {
     "n": {
-      "slope": 89,
+      "slope": 88,
       "rock": 608,
-      "settlement": 75
+      "settlement": 20
     },
     "pca_variance_ratio": [
-      0.39976081252098083,
-      0.27232909202575684
+      0.5581935048103333,
+      0.21523767709732056
     ],
-    "task_silhouette_standardized_embedding": 0.30635446310043335
+    "task_silhouette_standardized_embedding": 0.2263769507408142
   },
   "3": {
     "n": {
-      "slope": 89,
+      "slope": 88,
       "rock": 608,
-      "settlement": 75
+      "settlement": 20
     },
     "pca_variance_ratio": [
-      0.3566761314868927,
-      0.24165239930152893
+      0.4540891647338867,
+      0.21067702770233154
     ],
-    "task_silhouette_standardized_embedding": 0.2479102611541748
+    "task_silhouette_standardized_embedding": 0.3040615916252136
   },
   "4": {
     "n": {
-      "slope": 89,
+      "slope": 88,
       "rock": 608,
-      "settlement": 75
+      "settlement": 20
     },
     "pca_variance_ratio": [
-      0.38476845622062683,
-      0.2645002603530884
+      0.4977797865867615,
+      0.17474351823329926
     ],
-    "task_silhouette_standardized_embedding": 0.30870431661605835
+    "task_silhouette_standardized_embedding": 0.3198537826538086
   },
   "5": {
     "n": {
-      "slope": 89,
+      "slope": 88,
       "rock": 608,
-      "settlement": 75
+      "settlement": 20
     },
     "pca_variance_ratio": [
-      0.3853856325149536,
-      0.27506422996520996
+      0.5059747695922852,
+      0.218500018119812
     ],
-    "task_silhouette_standardized_embedding": 0.31138861179351807
+    "task_silhouette_standardized_embedding": 0.24495376646518707
   }
 }

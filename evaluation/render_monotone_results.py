@@ -9,8 +9,8 @@ from sklearn.metrics import balanced_accuracy_score, mean_squared_error, roc_auc
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "evaluation" / "runs"
-MONO = RUNS / "monotone_v1"
-CONTROL = RUNS / "corrected_v1" / "E_shared_prior_gate"
+MONO = RUNS / "monotone_v2"
+CONTROL = RUNS / "corrected_v2" / "E_shared_prior_gate"
 OUT = ROOT / "paper" / "monotone_results_table.tex"
 MODELS = ["E_control", "F_control", "G_monotone_shared", "H_monotone_independent"]
 TASKS = ["slope", "rock", "settlement"]
@@ -166,7 +166,7 @@ def main():
     OUT.write_text("\n".join(tex))
 
     audit = {"predictions_files_recomputed": checked, "cross_model_truth_and_ids_checks": cross_model,
-             "E_vs_corrected_v1_max_abs_prediction_difference": e_maxdiff,
+             "E_vs_corrected_v2_max_abs_prediction_difference": e_maxdiff,
              "metrics_recomputed_from_npz": recomputed, "paired_differences_recomputed": paired_checks,
              "directional_perturbation_counts": diagnostic_counts, "grid_checks": grid_totals,
              "table": str(OUT.relative_to(ROOT)), "labels": ["tab:monotone-slope", "tab:monotone-regression"]}

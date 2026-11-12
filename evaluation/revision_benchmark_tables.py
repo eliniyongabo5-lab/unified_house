@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild reviewer-revision benchmark tables from saved benchmark_v3 outputs.
+"""Rebuild reviewer-revision benchmark tables from saved benchmark_v4 outputs.
 
-This script does not train models or alter benchmark_v3. It writes only the
+This script does not train models or alter benchmark_v4. It writes only the
 revision table and its source/hash evidence record.
 """
 
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT / "evaluation" / "runs" / "benchmark_v3"
+RUN = ROOT / "evaluation" / "runs" / "benchmark_v4"
 sys.path.insert(0, str(ROOT / "evaluation"))
 from report_benchmarks import recompute  # noqa: E402
 
@@ -67,7 +67,7 @@ def resolve_saved_path(raw_path: str) -> Path:
     """Resolve an absolute path recorded on another machine by its run suffix."""
     old_path = Path(raw_path)
     parts = old_path.parts
-    marker = ("evaluation", "runs", "benchmark_v3")
+    marker = ("evaluation", "runs", "benchmark_v4")
     for index in range(len(parts) - len(marker) + 1):
         if tuple(parts[index:index + len(marker)]) == marker:
             candidate = ROOT.joinpath(*parts[index:]).resolve()
@@ -206,7 +206,7 @@ def main() -> None:
     protocol_path = RUN / "protocol.json"
     benchmark_protocol_path = ROOT / "evaluation" / "runs" / "BENCHMARK_PROTOCOL.md"
     evidence = {
-        "run": "evaluation/runs/benchmark_v3", "split_seed": 42,
+        "run": "evaluation/runs/benchmark_v4", "split_seed": 42,
         "selection": "aggregate", "seeds": [1, 2, 3, 4, 5],
         "metric_source": "Metrics independently recomputed from saved NPZ test truth/prediction arrays using evaluation/report_benchmarks.py::recompute; all agree with evaluations.json within 1e-6.",
         "checkpoint_protocol": "Aggregate-validation checkpoint: one saved aggregate snapshot per model and seed. E and F share the protocol except shared versus independent trunk. Fixed-weight sensitivity is the ungated D model at fixed prior weights 0.10, 0.25, 0.50, and 0.75.",

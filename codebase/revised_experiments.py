@@ -26,7 +26,7 @@ from revised_data import TASKS, _fos, fit_transforms, load_raw, make_splits, sav
 
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "evaluation" / "runs" / "corrected_v1"
+OUT = ROOT / "evaluation" / "runs" / "corrected_v2"
 CONFIGS = {
     "A_independent": (False, False, False),
     "B_independent_prior": (False, True, False),
@@ -179,7 +179,7 @@ def perturb(t, task, arr, feature, mode):
     elif task == "rock":
         p = np.maximum(raw[arr, 3] * TRANSFORMS[task]["point_load_coefficient"], 0)
     else:
-        p = np.maximum(raw[arr, 4] * raw[arr, 3] * raw[arr, 6] / raw[arr, 5], 0)
+        p = np.maximum(TRANSFORMS[task]["settlement_coefficient"] * raw[arr, 3] * raw[arr, 0] / np.maximum(raw[arr, 4], 1e-6), 0)
     return x, p.astype(np.float32)
 
 
@@ -189,7 +189,7 @@ def diagnostics(model, task, t, arrays):
     p0, _, _ = predict(model, task, t, t.x[idx], a["prior"][idx].numpy(), t.prior_valid[idx])
     specs = {"slope": [(1, "multiply", 1), (2, "add", 1)],
              "rock": [(3, "multiply", 1)],
-             "settlement": [(4, "multiply", 1), (5, "multiply", -1)]}[task]
+             "settlement": [(3, "multiply", 1), (4, "multiply", -1)]}[task]
     out = {}
     for j, mode, sign in specs:
         eligible = idx[np.isfinite(t.raw[idx, j]) & t.prior_valid[idx]]

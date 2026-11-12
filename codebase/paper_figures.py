@@ -119,8 +119,8 @@ def physical_violations_figure(summary: dict) -> None:
         ("slope", "cohesion_kPa", "Slope\ncohesion"),
         ("slope", "friction_angle_deg", "Slope\nfriction angle"),
         ("rock", "Is50_MPa", "Rock\n$\\mathit{Is}_{50}$"),
-        ("settlement", "Applied Load q (kPa)", "Settlement\n$q$"),
-        ("settlement", "Elastic Modulus E (MPa)", "Settlement\n$E$"),
+        ("settlement", "q_net_kPa", "Settlement\n$q$"),
+        ("settlement", "SPT_N", "Settlement\n$N$"),
     ]
     models = ["C_shared", "D_shared_prior", "E_shared_prior_gate"]
     labels = ["C: shared", "D: shared + prior", "E: shared + prior + gate"]

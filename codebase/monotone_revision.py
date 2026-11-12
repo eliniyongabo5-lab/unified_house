@@ -13,7 +13,7 @@ import revised_data as rd
 import revised_experiments as legacy
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'evaluation/runs/monotone_v1'
+OUT=ROOT/'evaluation/runs/monotone_v2'
 SEEDS=(1,2,3,4,5)
 VARIANTS={'E_control':(True,False),'F_control':(False,False),
           'G_monotone_shared':(True,True),'H_monotone_independent':(False,True)}
@@ -156,13 +156,13 @@ def summarize(records):
 
 def main():
     torch.set_num_threads(1)
-    if OUT.exists():raise FileExistsError('Refusing to overwrite an existing monotone_v1 run')
+    if OUT.exists():raise FileExistsError('Refusing to overwrite an existing monotone_v2 run')
     data=rd.load_raw();manifest=rd.make_splits(data);transforms=rd.fit_transforms(data)
     legacy.TRANSFORMS=transforms;arrays=legacy.tensors(data)
     if transforms['slope']['fos_logit_coefficient']<0:raise ValueError('Monotone fusion requires nonnegative train-fitted prior calibration')
-    original=json.loads((ROOT/'evaluation/runs/benchmark_v3/protocol.json').read_text())['original_results_sha256']
+    original=json.loads((ROOT/'evaluation/runs/benchmark_v4/protocol.json').read_text())['original_results_sha256']
     for path,digest in original.items():assert sha(ROOT/path)==digest
-    protocol={'experiment':'monotone_v1','split_seed':42,'seeds':list(SEEDS),'variants':VARIANTS,
+    protocol={'experiment':'monotone_v2','split_seed':42,'seeds':list(SEEDS),'variants':VARIANTS,
         'selection':'minimum aggregate validation loss; min_delta 1e-4; max400 epochs; patience40',
         'architecture':'slope logit=context_head(h)+softplus(positive_slopes(h)) dot standardized(c,phi); h and gate exclude numeric c/phi; fixed missing flags',
         'guarantee':'nondecreasing stable probability in observed c and phi, other covariates/missingness/prior validity held fixed; train-fitted prior slope must be nonnegative',

@@ -1,9 +1,0 @@
-{
-  "seed": 3,
-  "shared": true,
-  "monotone": true,
-  "best_epoch": 71,
-  "best_validation_loss": 0.287587434053421,
-  "trained_epochs": 111,
-  "parameters": 7304
-}

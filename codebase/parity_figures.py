@@ -11,7 +11,7 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = ROOT / "evaluation" / "runs" / "corrected_v1"
+RUNS = ROOT / "evaluation" / "runs" / "corrected_v2"
 OUTPUT = ROOT / "paper" / "figures" / "predicted_vs_actual.pdf"
 CACHE = ROOT / ".mpl-cache"
 CACHE.mkdir(parents=True, exist_ok=True)

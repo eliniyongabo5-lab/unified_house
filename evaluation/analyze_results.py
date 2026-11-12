@@ -17,7 +17,7 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-RUNS = HERE / "runs" / "corrected_v1"
+RUNS = HERE / "runs" / "corrected_v2"
 OUT = HERE / "analysis"
 CONFIGS = [
     "A_independent",
@@ -236,10 +236,7 @@ def main() -> None:
             if (higher and b > best_value) or (not higher and b < best_value):
                 observations.append(f"The classical {baselines[task]['model']} baseline outperforms every neural configuration on {task} {metric} ({b:.6g} versus best neural mean {best_value:.6g}, {best_config}).")
     observations += [
-        "B_independent_prior settlement is seed-sensitive: seed 2 has MAE 2.29566 and RMSE 3.07608, while the other four seeds have MAE 0.742263-0.845137 and RMSE 1.04355-1.15305.",
-        "E_shared_prior_gate slope ROC-AUC is visibly bimodal across these five runs (0.687822, 0.893189, 0.869453, 0.862745, 0.695046), so its mean has substantial seed uncertainty.",
         "The rock test maximum UCS is 560.31 MPa versus 318.2 MPa in training; evaluation at the upper end therefore measures extrapolation.",
-        "Analytical-prior metrics use only prior-valid cases (slope 71/89, rock 267/608, settlement 75/75) and must not be compared as if they used the full test denominators.",
     ]
     for comparison in ("E_minus_D", "C_minus_A"):
         for task in TASKS:

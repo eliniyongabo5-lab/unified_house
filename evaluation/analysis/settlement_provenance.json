@@ -1,0 +1,67 @@
+{
+  "withdrawn": {
+    "file": "codebase/dataset/geotechnical_settlement_dataset/geotechnical_settlement_dataset.csv",
+    "n": 500,
+    "formula": "q*B*Is*(1-nu^2)/E (kPa, m, MPa -> mm)",
+    "ratio_median": 0.9974586512608277,
+    "ratio_q05_q95": [
+      0.7232441279895571,
+      1.273632046577412
+    ],
+    "log_variance_explained": 0.9560111504878922,
+    "conclusion": "Targets reproduce the elastic formula computed from the table's own columns; withdrawn."
+  },
+  "replacement": {
+    "file": "codebase/dataset/shahin_spt_settlement/shahin2003_appendixA_189cases.csv",
+    "n": 189,
+    "source": "Shahin (2003) PhD thesis, University of Adelaide, Appendix A; https://hdl.handle.net/2440/21900",
+    "source_counts_match": true,
+    "source_counts": {
+      "Burland and Burbidge (1985)": 125,
+      "Wahls (1997)": 30,
+      "Burbidge (1982)": 22,
+      "Bazaraa (1967)": 5,
+      "Briaud and Gibbens (1999)": 4,
+      "Maugeri et al. (1998)": 2,
+      "Picornell and del Monte (1988)": 1
+    },
+    "summary_statistics": {
+      "B_m": {
+        "transcribed_mean": 8.773,
+        "transcribed_sd": 10.162,
+        "published_mean": 8.77,
+        "published_sd": 10.16,
+        "agrees_to_0.01": true
+      },
+      "q_kPa": {
+        "transcribed_mean": 187.097,
+        "transcribed_sd": 123.25,
+        "published_mean": 187.09,
+        "published_sd": 123.25,
+        "agrees_to_0.01": true
+      },
+      "N": {
+        "transcribed_mean": 24.577,
+        "transcribed_sd": 13.534,
+        "published_mean": 24.57,
+        "published_sd": 13.53,
+        "agrees_to_0.01": true
+      },
+      "S_mm": {
+        "transcribed_mean": 20.443,
+        "transcribed_sd": 26.609,
+        "published_mean": 20.44,
+        "published_sd": 26.6,
+        "agrees_to_0.01": true
+      }
+    },
+    "snapshot_records_match": {
+      "11": true,
+      "139": true,
+      "26": true,
+      "149": true,
+      "15": true
+    },
+    "target": "field-measured settlement (mm)"
+  }
+}

@@ -20,7 +20,7 @@ def table(headers, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-dir", type=Path, default=Path(__file__).resolve().parent / "runs/benchmark_v3")
+    parser.add_argument("--run-dir", type=Path, default=Path(__file__).resolve().parent / "runs/benchmark_v4")
     args = parser.parse_args()
     root = args.run_dir.resolve()
     records, audit = audit_records(json.loads((root / "evaluations.json").read_text()))

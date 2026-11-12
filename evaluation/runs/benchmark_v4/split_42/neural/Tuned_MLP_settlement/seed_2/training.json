@@ -1,0 +1,30 @@
+{
+  "seed": 2,
+  "spec": {
+    "shared": false,
+    "physics": false,
+    "gate": false,
+    "width": 32,
+    "dropout": 0.0,
+    "prior_weight": 0.25,
+    "lr": 0.003,
+    "weight_decay": 0.0
+  },
+  "tasks": [
+    "settlement"
+  ],
+  "best_validation_loss": {
+    "aggregate": 0.16651813685894012,
+    "settlement": 0.16651813685894012
+  },
+  "best_epoch": {
+    "settlement": 42,
+    "aggregate": 42
+  },
+  "trained_epochs": 82,
+  "seconds": 0.05244333390146494,
+  "parameters": 3073,
+  "max_epochs": 400,
+  "patience": 40,
+  "min_delta": 0.0001
+}

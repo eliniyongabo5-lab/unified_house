@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "dataset"
 SPLIT_SEED = 42
 TASKS = ("slope", "rock", "settlement")
+SLOPE_MAX_UNIT_WEIGHT = 30.0  # kN/m3
+SLOPE_MAX_HEIGHT_M = 300.0
 
 
 @dataclass
@@ -55,16 +57,25 @@ def _numeric(df: pd.DataFrame, columns: list[str]) -> np.ndarray:
 def load_raw() -> dict[str, TaskData]:
     slope_path = DATA / "slope_stability_dataset" / "slope_stability_684case_real_dataset.csv"
     rock_path = DATA / "Rock_slope_(Hoek_Brown)" / "ROCK_sc_10.xlsx"
-    settlement_path = DATA / "geotechnical_settlement_dataset" / "geotechnical_settlement_dataset.csv"
+    settlement_path = DATA / "shahin_spt_settlement" / "shahin2003_appendixA_189cases.csv"
 
     s = pd.read_csv(slope_path)
     # Two source-1 rows have identical available predictors but opposite labels.
     # Neither outcome can be adjudicated from the supplied table.
     s = s.loc[~s.case_no.isin([394, 438])].copy()
+    # Physical-plausibility screen (third-round revision). Soil unit weights above
+    # 30 kN/m3 and slope heights above 300 m are inconsistent with the soil-slope
+    # case histories; spot checks against the source table show decimal-shift
+    # errors (e.g. 220 vs 22 kN/m3, 5650 vs 565 m). Rows cannot be corrected
+    # reliably from the CSV alone, so every flagged row is excluded, not edited.
+    implausible = (pd.to_numeric(s.unit_weight_kNm3, errors="coerce") > SLOPE_MAX_UNIT_WEIGHT) | (
+        pd.to_numeric(s.slope_height_m, errors="coerce") > SLOPE_MAX_HEIGHT_M)
+    slope_excluded_case_no = s.loc[implausible, "case_no"].astype(int).tolist()
+    s = s.loc[~implausible].copy()
     scols = ["unit_weight_kNm3", "cohesion_kPa", "friction_angle_deg", "slope_angle_deg", "slope_height_m", "pore_pressure_ratio"]
     if set(s.stability.unique()) != {"Stable", "Failure"}:
         raise ValueError("Unexpected slope labels")
-    slope = TaskData("slope", scols, _numeric(s, scols), (s.stability == "Stable").to_numpy(dtype=float), s.case_no.to_numpy(), s.source_ref.to_numpy(), str(slope_path.relative_to(ROOT)), {"sha256": _sha(slope_path), "target_units": "class"})
+    slope = TaskData("slope", scols, _numeric(s, scols), (s.stability == "Stable").to_numpy(dtype=float), s.case_no.to_numpy(), s.source_ref.to_numpy(), str(slope_path.relative_to(ROOT)), {"sha256": _sha(slope_path), "target_units": "class", "plausibility_excluded_case_no": slope_excluded_case_no})
 
     r = pd.read_excel(rock_path)
     # Use the actual workbook headers. The legacy position-based renaming is wrong.
@@ -79,12 +90,30 @@ def load_raw() -> dict[str, TaskData]:
     rock = TaskData("rock", ["rho_d_g_cm3", "porosity_percent", "Vp_km_s", "Is50_MPa", "E_source_units"], rr, pd.to_numeric(r["σc"]).to_numpy(dtype=float), r.index.to_numpy(dtype=int), r.Source.to_numpy(), str(rock_path.relative_to(ROOT)), {"sha256": _sha(rock_path), "target_units": "MPa", "E_units_note": "Workbook units are not independently confirmed; E is a predictor only, with no unit-sensitive physics calculation."})
 
     f = pd.read_csv(settlement_path)
-    fcols = ["Depth (m)", "Moisture Content (%)", "SPT N-value", "Foundation Width B (m)", "Applied Load q (kPa)", "Elastic Modulus E (MPa)", "Influence Factor Is"]
-    fr = _numeric(f, fcols)
-    # Soil type is represented by train-fitted one-hot columns below.
-    settlement = TaskData("settlement", fcols, fr, pd.to_numeric(f["Settlement S (mm)"], errors="coerce").to_numpy(dtype=float), np.arange(len(f)), None, str(settlement_path.relative_to(ROOT)), {"sha256": _sha(settlement_path), "target_units": "mm", "soil_type": f["Soil Type"].astype(str).to_numpy().tolist()})
+    # Field-measured settlements of shallow foundations on cohesionless soils,
+    # transcribed from Shahin (2003, Appendix A); 189 case records compiled from
+    # Burland and Burbidge (1985), Burbidge (1982), Wahls (1997), Bazaraa (1967),
+    # Briaud and Gibbens (1999), Picornell and del Monte (1988), Maugeri et al. (1998).
+    if len(f) != 189 or not (f.case_no.to_numpy() == np.arange(1, 190)).all():
+        raise ValueError("Unexpected settlement case list")
+    width = pd.to_numeric(f.width_B_m).to_numpy(dtype=float)
+    # Footings reported without a length (tanks and plate tests) are treated as
+    # L = B, the convention used by later studies of this database.
+    length = pd.to_numeric(f.length_L_m).fillna(f.width_B_m).to_numpy(dtype=float)
+    # Water-table depth is used only where a single number is reported; ranges,
+    # bounds and descriptors ("0-3", ">3", "deep", "dry", "small") are missing.
+    water = pd.to_numeric(f.water_table_depth_m_raw, errors="coerce").to_numpy(dtype=float)
+    fr = np.column_stack([width, length / width, pd.to_numeric(f.embedment_Df_m).to_numpy(dtype=float) / width,
+                          pd.to_numeric(f.net_pressure_q_kPa).to_numpy(dtype=float),
+                          pd.to_numeric(f.spt_N_avg).to_numpy(dtype=float), water])
+    fcols = ["B_m", "L_over_B", "Df_over_B", "q_net_kPa", "SPT_N", "water_table_depth_m"]
+    site_key = f[["reference", "structure", "soil_type", "soil_density", "water_table_depth_m_raw", "soil_layer_thickness_m_raw"]].fillna("").astype(str).agg("|".join, axis=1)
+    # Consecutive records with identical source, structure, soil description and
+    # site conditions are treated as one site so that splits keep them together.
+    site = (site_key != site_key.shift()).cumsum().to_numpy()
+    settlement = TaskData("settlement", fcols, fr, pd.to_numeric(f.measured_settlement_mm).to_numpy(dtype=float), f.case_no.to_numpy(), site, str(settlement_path.relative_to(ROOT)), {"sha256": _sha(settlement_path), "target_units": "mm", "n_sites": int(len(np.unique(site))), "reference": f.reference.astype(str).tolist()})
     out = {t.name: t for t in (slope, rock, settlement)}
-    if [len(out[k].target) for k in TASKS] != [507, 3976, 500]:
+    if [len(out[k].target) for k in TASKS] != [348, 3976, 189]:
         raise ValueError("Source counts changed; inspect before experiments")
     return out
 
@@ -107,20 +136,22 @@ def make_splits(data: dict[str, TaskData]) -> dict:
     r.split = {"train": np.sort(train_val[it]), "val": np.sort(train_val[iv]), "test": np.sort(test)}
 
     f = data["settlement"]
-    all_idx = np.arange(len(f.target))
-    train_val, test = train_test_split(all_idx, test_size=0.15, random_state=SPLIT_SEED)
-    train, val = train_test_split(train_val, test_size=0.1764705882, random_state=SPLIT_SEED + 1)
-    f.split = {"train": np.sort(train), "val": np.sort(val), "test": np.sort(test)}
-    manifest = {"split_seed": SPLIT_SEED, "method": {"slope": "source_ref=2 held out; stratified validation within source_ref=1", "rock": "source-group held-out validation and test", "settlement": "random row split; original grouping unavailable"}, "tasks": {}}
+    # Site-grouped partitions: repeated footings at one site never straddle splits.
+    gss = GroupShuffleSplit(n_splits=1, test_size=0.15, random_state=SPLIT_SEED)
+    train_val, test = next(gss.split(f.raw, f.target, f.groups))
+    gss2 = GroupShuffleSplit(n_splits=1, test_size=0.1764705882, random_state=SPLIT_SEED + 1)
+    it, iv = next(gss2.split(f.raw[train_val], f.target[train_val], f.groups[train_val]))
+    f.split = {"train": np.sort(train_val[it]), "val": np.sort(train_val[iv]), "test": np.sort(test)}
+    manifest = {"split_seed": SPLIT_SEED, "method": {"slope": "source_ref=2 held out; stratified validation within source_ref=1", "rock": "source-group held-out validation and test", "settlement": "site-grouped held-out validation and test"}, "tasks": {}}
     for t in data.values():
         idx = t.split
         assert idx is not None
         if len(np.unique(np.concatenate(list(idx.values())))) != len(t.target):
             raise AssertionError(f"Overlapping or missing split in {t.name}")
-        if t.groups is not None and t.name == "rock":
+        if t.groups is not None and t.name in ("rock", "settlement"):
             sets = [set(t.groups[v].tolist()) for v in idx.values()]
             if any(sets[a] & sets[b] for a in range(3) for b in range(a + 1, 3)):
-                raise AssertionError("Rock source leakage")
+                raise AssertionError(f"{t.name} group leakage")
         manifest["tasks"][t.name] = {"n": len(t.target), "source": t.source, **t.extras, "indices": {k: v.tolist() for k, v in idx.items()}, "row_ids": {k: t.row_id[v].tolist() for k, v in idx.items()}}
     return manifest
 
@@ -151,10 +182,6 @@ def fit_transforms(data: dict[str, TaskData]) -> dict:
         missing = (~np.isfinite(t.raw)).astype(float)
         xparts = [z, missing]
         vocab = []
-        if t.name == "settlement":
-            soil = np.array(t.extras["soil_type"])
-            vocab = sorted(set(soil[tr].tolist()))
-            xparts.append(np.column_stack([(soil == category).astype(float) for category in vocab]))
         t.x = np.concatenate(xparts, axis=1).astype(np.float32)
         t.feature_median, t.feature_mean, t.feature_std = median, mean, std
         if t.name != "slope":
@@ -175,13 +202,21 @@ def fit_transforms(data: dict[str, TaskData]) -> dict:
             coefficient = float(np.median(ratio))
             t.prior = np.maximum(filled[:, 3] * coefficient, 0)
         else:
-            q, b, modulus, influence = (filled[:, j] for j in (4, 3, 5, 6))
-            valid = np.isfinite(t.raw[:, [3, 4, 5, 6]]).all(axis=1) & (modulus > 0)
-            t.prior = np.maximum(q * b * influence / np.maximum(modulus, 1e-6), 0)
+            # Elastic settlement S = q B (1 - nu^2) I_s / E with an SPT stiffness
+            # correlation E = k N collapses to S = c q B / N. The single constant c
+            # is the training-median ratio of measured settlement to qB/N.
+            b, q, n_spt = (filled[:, j] for j in (0, 3, 4))
+            valid = np.isfinite(t.raw[:, [0, 3, 4]]).all(axis=1) & (n_spt > 0)
+            index = q * b / np.maximum(n_spt, 1e-6)
+            ratio = t.target[tr][valid[tr]] / index[tr][valid[tr]]
+            settlement_coefficient = float(np.median(ratio[np.isfinite(ratio) & (ratio > 0)]))
+            t.prior = np.maximum(settlement_coefficient * index, 0)
         t.prior_valid = valid
-        records[t.name] = {"columns": t.columns, "median": median.tolist(), "mean": mean.tolist(), "std": std.tolist(), "target_mean": t.y_mean, "target_std": t.y_std, "n_train": len(tr), "n_prior_train": int(valid[tr].sum()), "soil_type_vocab": vocab, "prior": {"slope": "simplified infinite-slope Mohr-Coulomb FoS", "rock": "train-median UCS/Is50 coefficient; empirical index estimate", "settlement": "q*B*Is/E; q kPa, B m, E MPa, result mm"}[t.name]}
+        records[t.name] = {"columns": t.columns, "median": median.tolist(), "mean": mean.tolist(), "std": std.tolist(), "target_mean": t.y_mean, "target_std": t.y_std, "n_train": len(tr), "n_prior_train": int(valid[tr].sum()), "soil_type_vocab": vocab, "prior": {"slope": "simplified infinite-slope Mohr-Coulomb FoS", "rock": "train-median UCS/Is50 coefficient; empirical index estimate", "settlement": "c*q*B/N (elastic settlement with E proportional to SPT N); c = train-median S/(qB/N), mm"}[t.name]}
         if t.name == "rock":
             records[t.name]["point_load_coefficient"] = coefficient
+        if t.name == "settlement":
+            records[t.name]["settlement_coefficient"] = settlement_coefficient
         if t.name == "slope":
             # Logistic calibration uses only complete training data, never test labels.
             from sklearn.linear_model import LogisticRegression

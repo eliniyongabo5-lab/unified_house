@@ -19,7 +19,7 @@ import numpy as np
 
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_RUN_DIR = HERE / "runs" / "benchmark_v3"
+DEFAULT_RUN_DIR = HERE / "runs" / "benchmark_v4"
 TASK_METRICS = {
     "slope": ("accuracy", "balanced_accuracy", "f1", "roc_auc", "failure_recall", "brier"),
     "rock": ("mae", "rmse", "r2"),

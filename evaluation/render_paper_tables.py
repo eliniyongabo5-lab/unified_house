@@ -67,8 +67,8 @@ def render(summary: dict | None = None) -> None:
     table(lines, "tab:paired", "Differences between models paired by initialization seed (left minus right), with descriptive 95\\% $t$ intervals; five seeds do not quantify source or split uncertainty.", "lllcc", ["Contrast", "Task", "Metric", "Mean $\\pm$ SD", "95\\% interval"], rows)
 
     names = {"cohesion_kPa": "Cohesion", "friction_angle_deg": "Friction angle",
-             "Is50_MPa": "Point-load index", "Applied Load q (kPa)": "Load",
-             "Elastic Modulus E (MPa)": "Elastic modulus"}
+             "Is50_MPa": "Point-load index", "q_net_kPa": "Net pressure",
+             "SPT_N": "SPT blow count"}
     diag = d["physical_diagnostics"]
     rows = []
     for config in ("C_shared", "D_shared_prior", "E_shared_prior_gate"):

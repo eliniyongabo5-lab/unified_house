@@ -1,0 +1,122 @@
+{
+  "slope": {
+    "columns": [
+      "unit_weight_kNm3",
+      "cohesion_kPa",
+      "friction_angle_deg",
+      "slope_angle_deg",
+      "slope_height_m",
+      "pore_pressure_ratio"
+    ],
+    "median": [
+      20.41,
+      19.95665,
+      30.0,
+      34.98,
+      50.0,
+      0.25
+    ],
+    "mean": [
+      21.410009049773773,
+      29.690359502262446,
+      27.548687782805423,
+      34.84257466063349,
+      78.7091402714932,
+      0.2735475113122172
+    ],
+    "std": [
+      3.330558264987897,
+      38.85853551724833,
+      9.388431390783204,
+      10.700520755716559,
+      83.28548057630738,
+      0.1235048270830372
+    ],
+    "target_mean": 0.0,
+    "target_std": 1.0,
+    "n_train": 221,
+    "n_prior_train": 196,
+    "soil_type_vocab": [],
+    "prior": "simplified infinite-slope Mohr-Coulomb FoS",
+    "fos_logit_coefficient": 0.3998800574169491,
+    "fos_logit_intercept": 0.34608947113613
+  },
+  "rock": {
+    "columns": [
+      "rho_d_g_cm3",
+      "porosity_percent",
+      "Vp_km_s",
+      "Is50_MPa",
+      "E_source_units"
+    ],
+    "median": [
+      2.59,
+      2.75,
+      4.56,
+      3.35,
+      8.385
+    ],
+    "mean": [
+      2.525674441085411,
+      4.073409496608356,
+      4.393245622991756,
+      3.8536469457337352,
+      11.338932313458955
+    ],
+    "std": [
+      0.26687930373477353,
+      5.490758951230278,
+      1.2044394688862314,
+      2.6058022139032673,
+      13.02117922550013
+    ],
+    "target_mean": 78.440084255623,
+    "target_std": 57.4276991927413,
+    "n_train": 2801,
+    "n_prior_train": 1767,
+    "soil_type_vocab": [],
+    "prior": "train-median UCS/Is50 coefficient; empirical index estimate",
+    "point_load_coefficient": 18.20689655172414
+  },
+  "settlement": {
+    "columns": [
+      "B_m",
+      "L_over_B",
+      "Df_over_B",
+      "q_net_kPa",
+      "SPT_N",
+      "water_table_depth_m"
+    ],
+    "median": [
+      4.5,
+      1.5937499999999998,
+      0.4693877551020407,
+      156.0,
+      20.0,
+      3.4
+    ],
+    "mean": [
+      8.299659863945575,
+      2.129426916179991,
+      0.533575371580257,
+      194.49591836734692,
+      24.58503401360544,
+      2.864081632653057
+    ],
+    "std": [
+      10.123543813314077,
+      1.73936265514472,
+      0.5465604190020951,
+      125.06658247256735,
+      13.4148073012927,
+      2.6877944717905446
+    ],
+    "target_mean": 20.490476190476194,
+    "target_std": 26.2414257673598,
+    "n_train": 147,
+    "n_prior_train": 147,
+    "soil_type_vocab": [],
+    "prior": "c*q*B/N (elastic settlement with E proportional to SPT N); c = train-median S/(qB/N), mm",
+    "settlement_coefficient": 0.30000000000000004
+  }
+}

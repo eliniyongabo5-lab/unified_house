@@ -84,7 +84,7 @@ class BenchmarkIntegrityTests(unittest.TestCase):
     def test_output_guards_prevent_historical_or_unidentified_resume(self):
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
-            protected = base / "corrected_v1"
+            protected = base / "corrected_v2"
             protected.mkdir()
             for output in (protected, protected / "nested"):
                 with self.assertRaises(ValueError):

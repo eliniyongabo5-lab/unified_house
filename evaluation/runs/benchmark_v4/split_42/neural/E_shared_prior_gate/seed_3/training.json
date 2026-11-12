@@ -1,0 +1,36 @@
+{
+  "seed": 3,
+  "spec": {
+    "shared": true,
+    "physics": true,
+    "gate": true,
+    "width": 32,
+    "dropout": 0.0,
+    "prior_weight": 0.25,
+    "lr": 0.003,
+    "weight_decay": 0.0
+  },
+  "tasks": [
+    "slope",
+    "rock",
+    "settlement"
+  ],
+  "best_validation_loss": {
+    "aggregate": 0.2975769688685735,
+    "slope": 0.3915366530418396,
+    "rock": 0.2674759030342102,
+    "settlement": 0.14878085255622864
+  },
+  "best_epoch": {
+    "slope": 49,
+    "rock": 28,
+    "settlement": 101,
+    "aggregate": 49
+  },
+  "trained_epochs": 141,
+  "seconds": 0.3899989170022309,
+  "parameters": 7142,
+  "max_epochs": 400,
+  "patience": 40,
+  "min_delta": 0.0001
+}

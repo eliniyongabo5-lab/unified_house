@@ -1,0 +1,131 @@
+{
+  "candidates": [
+    {
+      "candidate": 0,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 16,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        14.034791327638539,
+        47.25344254212025
+      ],
+      "mean_selection_loss": 30.644116934879392
+    },
+    {
+      "candidate": 1,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 16,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "values": [
+        14.13257910846444,
+        12.438777620290862
+      ],
+      "mean_selection_loss": 13.285678364377652
+    },
+    {
+      "candidate": 2,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "values": [
+        12.587331441039767,
+        12.663094139514
+      ],
+      "mean_selection_loss": 12.625212790276883
+    },
+    {
+      "candidate": 3,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        12.97101488883255,
+        12.927269941314892
+      ],
+      "mean_selection_loss": 12.94914241507372
+    },
+    {
+      "candidate": 4,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.001,
+        "weight_decay": 0.0001
+      },
+      "values": [
+        13.763521498528968,
+        13.929677648352273
+      ],
+      "mean_selection_loss": 13.84659957344062
+    },
+    {
+      "candidate": 5,
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "values": [
+        12.598895305442234,
+        12.718895830492597
+      ],
+      "mean_selection_loss": 12.658895567967416
+    }
+  ],
+  "selected": {
+    "candidate": 2,
+    "spec": {
+      "shared": false,
+      "physics": false,
+      "gate": false,
+      "width": 32,
+      "dropout": 0.0,
+      "prior_weight": 0.25,
+      "lr": 0.003,
+      "weight_decay": 0.0
+    },
+    "values": [
+      12.587331441039767,
+      12.663094139514
+    ],
+    "mean_selection_loss": 12.625212790276883
+  },
+  "criterion": "negative balanced accuracy (slope) or RMSE (regression)"
+}

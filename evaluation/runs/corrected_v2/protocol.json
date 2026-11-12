@@ -1,0 +1,56 @@
+{
+  "configs": {
+    "A_independent": [
+      false,
+      false,
+      false
+    ],
+    "B_independent_prior": [
+      false,
+      true,
+      false
+    ],
+    "C_shared": [
+      true,
+      false,
+      false
+    ],
+    "D_shared_prior": [
+      true,
+      true,
+      false
+    ],
+    "E_shared_prior_gate": [
+      true,
+      true,
+      true
+    ]
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "max_epochs": 400,
+  "patience": 40,
+  "min_delta": 0.0001,
+  "learning_rate": 0.003,
+  "fixed_prior_weight": 0.25,
+  "optimizer": "Adam",
+  "training": "full-batch, equal mean of three task losses, aggregate-validation checkpoint",
+  "architecture": "task encoder 2x32 ReLU; shared or separate 32 ReLU trunk; task head 16 ReLU; optional learned gate",
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.14.0",
+    "numpy": "2.5.3",
+    "sklearn": "1.9.1"
+  },
+  "device": "cpu",
+  "split_seed": 42,
+  "code_sha256": {
+    "revised_experiments.py": "c27f27b6d03325ca6cfe0fcfa90ead44afa4b72cc544f1b85acd20283c1c147e",
+    "revised_data.py": "5f25be6811affc2a2ad92cf26579ac15d35a029e648de31da861919168b8d24a"
+  }
+}

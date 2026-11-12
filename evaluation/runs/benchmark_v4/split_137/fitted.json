@@ -1,0 +1,1515 @@
+{
+  "classical": [
+    {
+      "task": "slope",
+      "family": "dummy",
+      "params": {},
+      "val_score": 0.5,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/slope/dummy.joblib",
+      "fit_seconds": 0.0022532078437507153,
+      "model_params": {
+        "constant": null,
+        "random_state": null,
+        "strategy": "prior"
+      }
+    },
+    {
+      "task": "slope",
+      "family": "logistic_regression",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "val_score": 0.6785714285714286,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/slope/logistic_regression.joblib",
+      "fit_seconds": 0.0030834167264401913,
+      "model_params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 3000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 137,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "slope",
+      "family": "rbf_svc",
+      "params": {
+        "C": 10.0,
+        "gamma": 1.0,
+        "class_weight": "balanced"
+      },
+      "val_score": 0.7936507936507937,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/slope/rbf_svc.joblib",
+      "fit_seconds": 0.00670762499794364,
+      "model_params": {
+        "C": 10.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": 1.0,
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": true,
+        "random_state": 137,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    },
+    {
+      "task": "slope",
+      "family": "random_forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "class_weight": "balanced"
+      },
+      "val_score": 0.8492063492063492,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/slope/random_forest.joblib",
+      "fit_seconds": 0.14528433280065656,
+      "model_params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": "balanced",
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 137,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "slope",
+      "family": "hist_gradient_boosting",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0,
+        "max_iter": 200,
+        "early_stopping": false
+      },
+      "val_score": 0.873015873015873,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/slope/hist_gradient_boosting.joblib",
+      "fit_seconds": 0.16121233301237226,
+      "model_params": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 137,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "rock",
+      "family": "dummy",
+      "params": {},
+      "val_score": 73.13306432527409,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/rock/dummy.joblib",
+      "fit_seconds": 0.0018954169936478138,
+      "model_params": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "mean"
+      }
+    },
+    {
+      "task": "rock",
+      "family": "ridge",
+      "params": {
+        "alpha": 0.001
+      },
+      "val_score": 46.40747722763031,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/rock/ridge.joblib",
+      "fit_seconds": 0.002001916989684105,
+      "model_params": {
+        "alpha": 0.001,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    {
+      "task": "rock",
+      "family": "rbf_svr",
+      "params": {
+        "C": 0.1,
+        "gamma": 0.1,
+        "epsilon": 0.01,
+        "target_transform": "StandardScaler"
+      },
+      "val_score": 59.288592648990104,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/rock/rbf_svr.joblib",
+      "fit_seconds": 0.17393187480047345,
+      "model_params": {
+        "check_inverse": true,
+        "func": null,
+        "inverse_func": null,
+        "regressor": "SVR(C=0.1, epsilon=0.01, gamma=0.1)",
+        "transformer": "StandardScaler()"
+      }
+    },
+    {
+      "task": "rock",
+      "family": "random_forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "val_score": 51.12008761112224,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/rock/random_forest.joblib",
+      "fit_seconds": 0.3868175419047475,
+      "model_params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 16,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 137,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "rock",
+      "family": "hist_gradient_boosting",
+      "params": {
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 0.0,
+        "max_iter": 200,
+        "early_stopping": false
+      },
+      "val_score": 49.176823708901104,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/rock/hist_gradient_boosting.joblib",
+      "fit_seconds": 0.16450533317402005,
+      "model_params": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.05,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": 137,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "settlement",
+      "family": "dummy",
+      "params": {},
+      "val_score": 18.652536699735574,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/settlement/dummy.joblib",
+      "fit_seconds": 0.002654832787811756,
+      "model_params": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "mean"
+      }
+    },
+    {
+      "task": "settlement",
+      "family": "ridge",
+      "params": {
+        "alpha": 100.0
+      },
+      "val_score": 18.108521954763667,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/settlement/ridge.joblib",
+      "fit_seconds": 0.002289334312081337,
+      "model_params": {
+        "alpha": 100.0,
+        "copy_X": true,
+        "fit_intercept": true,
+        "max_iter": null,
+        "positive": false,
+        "random_state": null,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    {
+      "task": "settlement",
+      "family": "rbf_svr",
+      "params": {
+        "C": 0.1,
+        "gamma": "scale",
+        "epsilon": 0.01,
+        "target_transform": "StandardScaler"
+      },
+      "val_score": 13.614808692077471,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/settlement/rbf_svr.joblib",
+      "fit_seconds": 0.004377999808639288,
+      "model_params": {
+        "check_inverse": true,
+        "func": null,
+        "inverse_func": null,
+        "regressor": "SVR(C=0.1, epsilon=0.01)",
+        "transformer": "StandardScaler()"
+      }
+    },
+    {
+      "task": "settlement",
+      "family": "random_forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 3
+      },
+      "val_score": 14.499606846169437,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/settlement/random_forest.joblib",
+      "fit_seconds": 0.1429953328333795,
+      "model_params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 137,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "task": "settlement",
+      "family": "hist_gradient_boosting",
+      "params": {
+        "learning_rate": 0.1,
+        "max_leaf_nodes": 15,
+        "l2_regularization": 1.0,
+        "max_iter": 200,
+        "early_stopping": false
+      },
+      "val_score": 20.939114014456965,
+      "model_path": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/classical/settlement/hist_gradient_boosting.joblib",
+      "fit_seconds": 0.10837466595694423,
+      "model_params": {
+        "categorical_features": "from_dtype",
+        "early_stopping": false,
+        "interaction_cst": null,
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "loss": "squared_error",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "quantile": null,
+        "random_state": 137,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  ],
+  "neural": [
+    {
+      "model": "A_independent",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/A_independent/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.3753097499720752
+    },
+    {
+      "model": "A_independent",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/A_independent/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.21984579088166356
+    },
+    {
+      "model": "A_independent",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/A_independent/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.5516596669331193
+    },
+    {
+      "model": "A_independent",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/A_independent/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.20682474970817566
+    },
+    {
+      "model": "A_independent",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/A_independent/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.4782412080094218
+    },
+    {
+      "model": "B_independent_prior",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/B_independent_prior/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.23898004228249192
+    },
+    {
+      "model": "B_independent_prior",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/B_independent_prior/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.22783333295956254
+    },
+    {
+      "model": "B_independent_prior",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/B_independent_prior/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.31127249961718917
+    },
+    {
+      "model": "B_independent_prior",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/B_independent_prior/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.21822041738778353
+    },
+    {
+      "model": "B_independent_prior",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/B_independent_prior/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.25171149987727404
+    },
+    {
+      "model": "C_shared",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/C_shared/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.22443262487649918
+    },
+    {
+      "model": "C_shared",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/C_shared/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.44168525002896786
+    },
+    {
+      "model": "C_shared",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/C_shared/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2119537922553718
+    },
+    {
+      "model": "C_shared",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/C_shared/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.20871374988928437
+    },
+    {
+      "model": "C_shared",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/C_shared/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.20233095809817314
+    },
+    {
+      "model": "D_shared_prior",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/D_shared_prior/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2205995423719287
+    },
+    {
+      "model": "D_shared_prior",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/D_shared_prior/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.42263670824468136
+    },
+    {
+      "model": "D_shared_prior",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/D_shared_prior/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2054952080361545
+    },
+    {
+      "model": "D_shared_prior",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/D_shared_prior/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.20500266598537564
+    },
+    {
+      "model": "D_shared_prior",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/D_shared_prior/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.21023237518966198
+    },
+    {
+      "model": "E_shared_prior_gate",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/E_shared_prior_gate/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.32065970869734883
+    },
+    {
+      "model": "E_shared_prior_gate",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/E_shared_prior_gate/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.3012600839138031
+    },
+    {
+      "model": "E_shared_prior_gate",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/E_shared_prior_gate/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2545694587752223
+    },
+    {
+      "model": "E_shared_prior_gate",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/E_shared_prior_gate/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2510627922601998
+    },
+    {
+      "model": "E_shared_prior_gate",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/E_shared_prior_gate/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2784079588018358
+    },
+    {
+      "model": "F_independent_prior_gate",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/F_independent_prior_gate/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2908123326487839
+    },
+    {
+      "model": "F_independent_prior_gate",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/F_independent_prior_gate/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.28352479217574
+    },
+    {
+      "model": "F_independent_prior_gate",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/F_independent_prior_gate/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2751594167202711
+    },
+    {
+      "model": "F_independent_prior_gate",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/F_independent_prior_gate/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.2375186663120985
+    },
+    {
+      "model": "F_independent_prior_gate",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/F_independent_prior_gate/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": true,
+        "gate": true,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.28563816705718637
+    },
+    {
+      "model": "Tuned_MLP_slope",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_slope/seed_1",
+      "tasks": [
+        "slope"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.060646249912679195
+    },
+    {
+      "model": "Tuned_MLP_slope",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_slope/seed_2",
+      "tasks": [
+        "slope"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.07039408385753632
+    },
+    {
+      "model": "Tuned_MLP_slope",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_slope/seed_3",
+      "tasks": [
+        "slope"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.07360141724348068
+    },
+    {
+      "model": "Tuned_MLP_slope",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_slope/seed_4",
+      "tasks": [
+        "slope"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.08005595905706286
+    },
+    {
+      "model": "Tuned_MLP_slope",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_slope/seed_5",
+      "tasks": [
+        "slope"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.07167316693812609
+    },
+    {
+      "model": "Tuned_MLP_rock",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_rock/seed_1",
+      "tasks": [
+        "rock"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.08723408309742808
+    },
+    {
+      "model": "Tuned_MLP_rock",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_rock/seed_2",
+      "tasks": [
+        "rock"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.09884750004857779
+    },
+    {
+      "model": "Tuned_MLP_rock",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_rock/seed_3",
+      "tasks": [
+        "rock"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.1104898750782013
+    },
+    {
+      "model": "Tuned_MLP_rock",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_rock/seed_4",
+      "tasks": [
+        "rock"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.09904229128733277
+    },
+    {
+      "model": "Tuned_MLP_rock",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_rock/seed_5",
+      "tasks": [
+        "rock"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 32,
+        "dropout": 0.0,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "seconds": 0.12292337510734797
+    },
+    {
+      "model": "Tuned_MLP_settlement",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_settlement/seed_1",
+      "tasks": [
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.047775750048458576
+    },
+    {
+      "model": "Tuned_MLP_settlement",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_settlement/seed_2",
+      "tasks": [
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.05174749996513128
+    },
+    {
+      "model": "Tuned_MLP_settlement",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_settlement/seed_3",
+      "tasks": [
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.0557930413633585
+    },
+    {
+      "model": "Tuned_MLP_settlement",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_settlement/seed_4",
+      "tasks": [
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.047775791957974434
+    },
+    {
+      "model": "Tuned_MLP_settlement",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_MLP_settlement/seed_5",
+      "tasks": [
+        "settlement"
+      ],
+      "spec": {
+        "shared": false,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.06322174984961748
+    },
+    {
+      "model": "Tuned_C_shared",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_C_shared/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.47336649987846613
+    },
+    {
+      "model": "Tuned_C_shared",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_C_shared/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.5794846247881651
+    },
+    {
+      "model": "Tuned_C_shared",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_C_shared/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.46430866699665785
+    },
+    {
+      "model": "Tuned_C_shared",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_C_shared/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.3733223332092166
+    },
+    {
+      "model": "Tuned_C_shared",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_C_shared/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": false,
+        "gate": false,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.41727666603401303
+    },
+    {
+      "model": "Tuned_E_shared_prior_gate",
+      "seed": 1,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_E_shared_prior_gate/seed_1",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.68659104174003
+    },
+    {
+      "model": "Tuned_E_shared_prior_gate",
+      "seed": 2,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_E_shared_prior_gate/seed_2",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.37615658435970545
+    },
+    {
+      "model": "Tuned_E_shared_prior_gate",
+      "seed": 3,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_E_shared_prior_gate/seed_3",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.35416079172864556
+    },
+    {
+      "model": "Tuned_E_shared_prior_gate",
+      "seed": 4,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_E_shared_prior_gate/seed_4",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.3934851251542568
+    },
+    {
+      "model": "Tuned_E_shared_prior_gate",
+      "seed": 5,
+      "directory": "/Users/ben/Documents/Projects/ML_Concurrent_Prediction_Slope_Rock_Foundation/unified_house/evaluation/runs/benchmark_v4/split_137/neural/Tuned_E_shared_prior_gate/seed_5",
+      "tasks": [
+        "slope",
+        "rock",
+        "settlement"
+      ],
+      "spec": {
+        "shared": true,
+        "physics": true,
+        "gate": true,
+        "width": 64,
+        "dropout": 0.1,
+        "prior_weight": 0.25,
+        "lr": 0.003,
+        "weight_decay": 0.001
+      },
+      "seconds": 0.5648617497645319
+    }
+  ]
+}
