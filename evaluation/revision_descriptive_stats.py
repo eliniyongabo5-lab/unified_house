@@ -46,7 +46,7 @@ VARIABLES = {
 }
 
 TARGETS = {
-    "rock": ("Uniaxial compressive strength $\\sigma_c$", "MPa"),
+    "rock": ("Uniaxial compressive strength $\\sigma_{\\mathrm{ci}}$", "MPa"),
     "settlement": ("Measured settlement $S$", "mm"),
 }
 
@@ -88,7 +88,7 @@ def collect() -> dict:
         "description": (
             "Descriptive statistics on raw, retained analysis rows before imputation "
             "or standardization. n is variable-specific finite count; IQR is Q3 minus Q1 "
-            "using linear-interpolated empirical percentiles."
+            "using linearly interpolated empirical percentiles."
         ),
         "retained_analysis_counts": {},
         "tasks": {},
@@ -167,8 +167,8 @@ def render_tex(data: dict) -> str:
         (
             "Tables~\\ref{tab:descriptive_slope}--\\ref{tab:descriptive_settlement} "
             "summarize the retained analysis rows before imputation or standardization. "
-            "For each numeric variable, $n$ is the number of finite observations and IQR is "
-            "$Q_3-Q_1$, calculated from linear-interpolated empirical quartiles. Slope classes and settlement "
+            "For each numeric variable, $n$ is the number of finite observations and the interquartile range (IQR) is "
+            "$Q_3-Q_1$, calculated from linearly interpolated empirical quartiles. Slope classes and settlement "
             "source compilations are reported as counts. The analysis sets contain 348 slope, "
             "3976 rock, and 189 settlement records, following the exclusions described "
             "in Section~\\ref{sec:data_sources}."
@@ -217,9 +217,8 @@ def render_tex(data: dict) -> str:
             )
         if name == "settlement":
             lines.append(
-                r"\par\vspace{3pt}\raggedright\scriptsize\textit{Notes:} $^b$ As tabulated in \\citet{shahin2003thesis}, "
-                r"including the sign convention of the source; only single numeric entries are used, and ranges, "
-                r"bounds, and descriptors such as ``deep'' or ``dry'' are treated as missing. Footings without a "
+                r"\par\vspace{3pt}\raggedright\scriptsize\textit{Notes:} $^b$ Water-table depths follow the sign convention in Shahin's tabulation \citep{shahin2003thesis}. "
+                r"Only single numeric entries are used. Ranges, bounds, and descriptors such as ``deep'' or ``dry'' are treated as missing. Footings without a "
                 r"reported length are assigned $L=B$."
             )
         lines.extend([r"\end{table}", ""])
