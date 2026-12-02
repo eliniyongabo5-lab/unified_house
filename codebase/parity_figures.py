@@ -136,14 +136,14 @@ def make_figure(
                     color=SEED_COLORS[seed_index],
                     alpha=0.16 if task == "rock" else 0.34,
                     edgecolors="none",
-                    rasterized=True,
+                    rasterized=False,
                 )
             ax.plot([low, high], [low, high], color="#222222", linewidth=0.9, zorder=5)
             ax.set(xlim=(low, high), ylim=(low, high), aspect="equal")
             ax.grid(color="#D8D8D8", linewidth=0.45)
             ax.set_axisbelow(True)
-            if row == 0:
-                ax.set_title(f"{task_label} ({unit})", pad=4)
+            letter = "abcdefghij"[row * len(TASKS) + col]
+            ax.set_title(f"({letter}) {config_label.split(':')[0]}: {task_label} ({unit})", pad=4)
             ax.text(
                 0.04,
                 0.95,

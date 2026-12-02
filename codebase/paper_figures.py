@@ -118,7 +118,7 @@ def physical_violations_figure(summary: dict) -> None:
     diagnostics = [
         ("slope", "cohesion_kPa", "Slope\ncohesion"),
         ("slope", "friction_angle_deg", "Slope\nfriction angle"),
-        ("rock", "Is50_MPa", "Rock\n$\\mathit{Is}_{50}$"),
+        ("rock", "Is50_MPa", "Rock\n$I_{s(50)}$"),
         ("settlement", "q_net_kPa", "Settlement\n$q$"),
         ("settlement", "SPT_N", "Settlement\n$N$"),
     ]
